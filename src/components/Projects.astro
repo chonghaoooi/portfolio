@@ -1,0 +1,80 @@
+---
+import { projects, projectCategories } from "../data/portfolio";
+import Pixel from "./Pixel.astro";
+import Links from "./Links.astro";
+import Showcase from "./Showcase.astro";
+---
+<Showcase />
+<section class="catalog" aria-labelledby="project-list">
+  <div class="toolbar">
+    <h2 id="project-list">All projects <span class="count">{projects.length}</span></h2>
+    <div class="filters">
+      <label class="filter search">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="5.8" /><path d="m12.5 12.5 5.5 5.5"/></svg>
+        <input type="search" placeholder="Search projects" aria-label="Search projects and technologies" />
+      </label>
+      <label class="filter">
+        <select aria-label="Project category">
+          <option value="">All categories</option>
+          {projectCategories.map(category => <option>{category}</option>)}
+        </select>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg>
+      </label>
+    </div>
+  </div>
+  <p class="sr-only" role="status" id="result-count"></p>
+  <div class="empty" hidden>
+    <p>No projects match those filters.</p>
+    <button type="button">Clear filters</button>
+  </div>
+  {projects.map(project => (
+    <details class="project" data-category={project.category}>
+      <summary>
+        <Pixel name={project.icon} />
+        <span class="row-copy">
+          <strong>{project.title}</strong>
+          <span>{project.summary}</span>
+        </span>
+        <span class="tag">{project.category}</span>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m4 7 6 6 6-6" /></svg>
+      </summary>
+      <div class="project-detail">
+        <p class="context">{[project.context, project.date].filter(Boolean).join(" · ")}</p>
+        {project.image && <img {...project.image} loading="lazy" />}
+        {project.points.map(point => <p>{point}</p>)}
+        {project.stack.length > 0 && <ul class="stack">{project.stack.map(tool => <li>{tool}</li>)}</ul>}
+        <Links links={project.links} subject={project.title} />
+      </div>
+    </details>
+  ))}
+</section>
+
+<script>
+  const rows = Array.from(document.querySelectorAll<HTMLDetailsElement>(".project"), row => ({
+    row,
+    text: row.textContent.toLowerCase(),
+  }));
+  const select = document.querySelector("select")!;
+  const search = document.querySelector<HTMLInputElement>(".search input")!;
+  const empty = document.querySelector<HTMLElement>(".empty")!;
+  const count = document.querySelector<HTMLElement>("#project-list .count")!;
+  const status = document.getElementById("result-count")!;
+  function filter() {
+    const term = search.value.trim().toLowerCase();
+    let shown = 0;
+    for (const { row, text } of rows) {
+      row.hidden = (!!select.value && row.dataset.category !== select.value) || !text.includes(term);
+      if (!row.hidden) shown++;
+    }
+    count.textContent = String(shown);
+    status.textContent = `${shown} ${shown === 1 ? "project" : "projects"} found`;
+    empty.hidden = shown !== 0;
+  }
+  select.addEventListener("change", filter);
+  search.addEventListener("input", filter);
+  empty.querySelector("button")!.addEventListener("click", () => {
+    select.value = search.value = "";
+    filter();
+    search.focus();
+  });
+</script>

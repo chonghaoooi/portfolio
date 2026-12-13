@@ -1,32 +1,30 @@
 {
   "name": "ooi-chong-hao-portfolio",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint",
-    "typecheck": "next typegen && tsc --noEmit"
+    "dev": "astro dev",
+    "build": "astro build",
+    "start": "astro preview",
+    "lint": "eslint src",
+    "typecheck": "astro check"
   },
   "dependencies": {
-    "@base-ui/react": "^1.9.0",
-    "class-variance-authority": "^0.7.1",
-    "cn": "^0.5.2",
-    "geist": "^1.9.2",
-    "lucide-react": "^1.78.0",
-    "next": "16.4.6",
-    "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "@fontsource-variable/bricolage-grotesque": "5.3.2",
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "astro": "7.5.1"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.4.6",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "@astrojs/check": "0.9.6",
+    "eslint": "^10.0.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0"
+  },
+  "overrides": {
+    "@astrojs/language-server": "2.16.11",
+    "css-what": "8.1.0"
   }
 }

@@ -1,0 +1,43 @@
+---
+import { about, education, skills, experience, profile, certifications, contact } from "../data/portfolio";
+---
+<div class="about">
+  <section>
+    <img class="photo" src={profile.photo.src} alt={profile.photo.alt} width="200" height="200" />
+    <h2>About me</h2>
+    {about.map(text => <p>{text}</p>)}
+    <p class="availability">{profile.availability} <a href={contact.find(link => link.enabled && link.href.startsWith("mailto:"))?.href}>Email me</a></p>
+  </section>
+  <section>
+    <h2>Education</h2>
+    <h3>{education.school}</h3>
+    <p>{education.award}</p>
+    <p class="context">{education.dates} · GPA {education.gpa}</p>
+    <ul class="stack">{education.modules.map(item => <li>{item}</li>)}</ul>
+  </section>
+  <section>
+    <h2>Experience</h2>
+    {experience.map(item => (
+      <article>
+        <h3>{item.role}</h3>
+        <p class="context">{item.org} · {item.date}</p>
+        {item.points.map(text => <p>{text}</p>)}
+      </article>
+    ))}
+  </section>
+  <section>
+    <h2>Skills</h2>
+    {skills.map(({ group, items }) => (
+      <div class="skill">
+        <h3>{group}</h3>
+        <p>{items.join(", ")}</p>
+      </div>
+    ))}
+  </section>
+  <section>
+    <h2>Certifications and awards</h2>
+    {certifications.map(({ group, items }) => (
+      <div class="skill"><h3>{group}</h3><ul>{items.map(item => <li>{item}</li>)}</ul></div>
+    ))}
+  </section>
+</div>

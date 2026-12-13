@@ -1,0 +1,54 @@
+---
+import { projects } from "../data/portfolio";
+import Links from "./Links.astro";
+import Pixel from "./Pixel.astro";
+
+const picks = projects.flatMap(project => {
+  if (!project.highlight) return [];
+  const links = project.links.filter(link => link.enabled).slice(0, 2);
+  if (!links.length) return [];
+  return [{ ...project.highlight, title: project.title, links }];
+});
+---
+<section class="showcase" aria-label="Featured projects" aria-roledescription="carousel">
+  <div class="slides" aria-live="polite" aria-atomic="true">
+    {picks.map(({ title, cover, text, links }, i) => (
+      <article class="spotlight" hidden={i !== 0} aria-label={`${i + 1} of ${picks.length}`}>
+        <a class:list={["artwork", cover]} href={links[0].href} target="_blank" rel="noopener noreferrer" aria-label={`${links[0].label} for ${title}`}>
+          <img src={`/${cover}.webp`} alt="" width="640" height="360" loading={i === 0 ? "eager" : "lazy"}/>
+        </a>
+        <div class="pitch">
+          <h2>{title}</h2>
+          <p>{text}</p>
+          <Links links={links} subject={title} />
+        </div>
+      </article>
+    ))}
+  </div>
+  <div class="showcase-head">
+    <span class="eyebrow"><Pixel name="star" />Featured</span>
+    <div class="slide-controls">
+      <button type="button" aria-label="Previous featured project" data-step="-1">
+        <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg>
+      </button>
+      <span class="slide-number">1 / {picks.length}</span>
+      <button type="button" aria-label="Next featured project" data-step="1">
+        <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const slides = document.querySelectorAll<HTMLElement>(".spotlight");
+  const counter = document.querySelector<HTMLElement>(".slide-number")!;
+  let current = 0;
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-step]")) {
+    button.addEventListener("click", () => {
+      slides[current].hidden = true;
+      current = (current + Number(button.dataset.step) + slides.length) % slides.length;
+      slides[current].hidden = false;
+      counter.textContent = `${current + 1} / ${slides.length}`;
+    });
+  }
+</script>

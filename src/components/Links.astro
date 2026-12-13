@@ -1,0 +1,16 @@
+---
+import type { Link } from "../data/portfolio";
+interface Props { links: Link[]; subject: string; }
+const { links, subject } = Astro.props;
+const visible = links.filter((link) => link.enabled);
+---
+{visible.length > 0 && (
+  <div class="links">
+    {visible.map(({ label, href }) => (
+      <a href={href} target="_blank" rel="noopener noreferrer">
+        {label}<span class="sr-only"> for {subject} (opens in a new tab)</span>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+      </a>
+    ))}
+  </div>
+)}

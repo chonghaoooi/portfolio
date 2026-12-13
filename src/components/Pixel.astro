@@ -1,0 +1,18 @@
+---
+import { tiles } from "../data/portfolio";
+interface Props { name: typeof tiles[number]; }
+const { name } = Astro.props;
+---
+<span aria-hidden="true" class="pixel" style={`background-position: ${-tiles.indexOf(name)}em 0`}></span>
+
+<style>
+  .pixel {
+    flex: none;
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    background: url("/sprites.png") no-repeat;
+    background-size: auto 100%;
+    image-rendering: pixelated;
+  }
+</style>

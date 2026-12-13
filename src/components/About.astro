@@ -1,12 +1,21 @@
 ---
-import { about, education, skills, experience, profile, certifications, contact } from "../data/portfolio";
+import { about, education, skills, experience, profile, certifications, contact, results } from "../data/portfolio";
 ---
 <div class="about">
   <section>
     <img class="photo" src={profile.photo.src} alt={profile.photo.alt} width="200" height="200" />
     <h2>About me</h2>
-    {about.map(text => <p>{text}</p>)}
+    <p>{about}</p>
+    <p class="languages">English and Mandarin</p>
     <p class="availability">{profile.availability} <a href={contact.find(link => link.enabled && link.href.startsWith("mailto:"))?.href}>Email me</a></p>
+  </section>
+  <section>
+    <h2>Technical skills</h2>
+    <dl class="skills">
+      {skills.map(({ group, items }) => (
+        <div><dt>{group}</dt><dd>{items.join(", ")}</dd></div>
+      ))}
+    </dl>
   </section>
   <section>
     <h2>Education</h2>
@@ -18,26 +27,64 @@ import { about, education, skills, experience, profile, certifications, contact 
   <section>
     <h2>Experience</h2>
     {experience.map(item => (
-      <article>
-        <h3>{item.role}</h3>
-        <p class="context">{item.org} · {item.date}</p>
-        {item.points.map(text => <p>{text}</p>)}
-      </article>
+      <details class="disclosure">
+        <summary>
+          <span><strong>{item.role}</strong><span class="org">{item.org}</span></span>
+          <span class="context">{item.date}</span>
+        </summary>
+        <ul class="points">{item.points.map(text => <li>{text}</li>)}</ul>
+      </details>
     ))}
   </section>
   <section>
-    <h2>Skills</h2>
-    {skills.map(({ group, items }) => (
-      <div class="skill">
-        <h3>{group}</h3>
-        <p>{items.join(", ")}</p>
+    <h2>Awards</h2>
+    {results.map(event => (
+      <div class="award">
+        <strong>{event.title}{event.track && <small>{event.track} track</small>}</strong>
+        <span>{event.result}</span>
       </div>
     ))}
   </section>
   <section>
-    <h2>Certifications and awards</h2>
+    <h2>Certifications</h2>
     {certifications.map(({ group, items }) => (
-      <div class="skill"><h3>{group}</h3><ul>{items.map(item => <li>{item}</li>)}</ul></div>
+      <details class="disclosure">
+        <summary><strong>{group}</strong><span class="count">{items.length}</span></summary>
+        <ul class="points">{items.map(item => <li>{item}</li>)}</ul>
+      </details>
     ))}
   </section>
 </div>
+
+<style>
+  section { display: flow-root; }
+  section + section { margin-top: 32px; }
+  h2 { margin-bottom: 15px; }
+  h3 { font-size: 1.14rem; margin-bottom: 6px; }
+  .photo { float: right; width: 118px; height: auto; margin: 0 4px 12px 24px; border: 2px solid var(--ink); border-radius: 12px; box-shadow: 4px 4px #ffd679; }
+  .languages { color: var(--muted); margin-top: 7px; font-size: .9rem; }
+  .availability { clear: both; padding: 11px 16px; margin-top: 20px; background: #f1f6ff; border-left: 3px solid #709afa; font-size: .93rem; }
+  .availability a { white-space: nowrap; }
+  .skills { margin: 0; display: grid; gap: 18px 32px; grid-template-columns: 1fr 1fr; }
+  dt { font-weight: 700; margin-bottom: 4px; }
+  dd { margin: 0; font-size: .92rem; color: var(--body); text-wrap: pretty; }
+  .context { margin-top: 5px; }
+  .stack { margin-top: 12px; }
+  summary, .award { display: flex; align-items: center; gap: 10px; }
+  summary::after { margin-left: auto; }
+  .org { display: block; color: var(--muted); font-size: .9rem; }
+  summary .context { margin: 0 4px 0 auto; }
+  summary:has(.context)::after { margin-left: 0; }
+  .points { padding-bottom: 18px; font-size: .93rem; }
+  .award { justify-content: space-between; gap: 4px 14px; flex-wrap: wrap; padding-block: 12px; border-top: 1px solid var(--rule); }
+  .award span { font-weight: 700; color: #825011; font-size: .92rem; }
+  .award small { display: block; color: var(--muted); font-size: .88rem; font-weight: 500; }
+  @media (max-width: 620px) {
+    .photo { width: 86px; margin-left: 14px; }
+    .skills { grid-template-columns: 1fr; gap: 14px; }
+    summary:has(.context) { display: grid; grid-template-columns: 1fr auto; gap: 4px; }
+    summary .context { margin: 0; }
+    summary:has(.context)::after { grid-column: 2; grid-row: 1 / 3; }
+    .award { display: grid; }
+  }
+</style>

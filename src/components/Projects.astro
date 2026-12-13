@@ -7,7 +7,7 @@ import Showcase from "./Showcase.astro";
 <Showcase />
 <section class="catalog" aria-labelledby="project-list">
   <div class="toolbar">
-    <h2 id="project-list">All projects <span class="count">{projects.length}</span></h2>
+    <h2 id="project-list">Project index <span class="count">{projects.length}</span></h2>
     <div class="filters">
       <label class="filter search">
         <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="5.8" /><path d="m12.5 12.5 5.5 5.5"/></svg>
@@ -34,20 +34,21 @@ import Showcase from "./Showcase.astro";
         <span class="row-copy">
           <strong>{project.title}</strong>
           <span>{project.summary}</span>
-          {project.stack.length > 0 && <span class="tools">{project.stack.slice(0, 3).join(" · ")}</span>}
         </span>
         <span class="tag">{project.category}</span>
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m4 7 6 6 6-6" /></svg>
       </summary>
       <div class="project-detail">
-        <p class="context">{[project.context, project.result, project.date].filter(Boolean).join(" · ")}</p>
+        <p class="context">{[project.context, project.date].filter(Boolean).join(" · ")}</p>
+        {project.result && <p class="project-result">{project.result}</p>}
         {project.image && <img {...project.image} loading="lazy" />}
-        {project.points.map(point => <p>{point}</p>)}
-        {project.stack.length > 3 && <ul class="stack" aria-label="Additional tools">{project.stack.slice(3).map(tool => <li>{tool}</li>)}</ul>}
+        {project.points.length > 0 && <ul class="points">{project.points.map(point => <li>{point}</li>)}</ul>}
+        {project.stack.length > 0 && <ul class="stack" aria-label="Technologies">{project.stack.map(tool => <li>{tool}</li>)}</ul>}
         <Links links={project.links} subject={project.title} />
       </div>
     </details>
   ))}
+  <button type="button" hidden class="show-projects" aria-expanded="false">Show all {projects.length} projects</button>
 </section>
 
 <script>
@@ -60,17 +61,33 @@ import Showcase from "./Showcase.astro";
   const empty = document.querySelector<HTMLElement>(".empty")!;
   const count = document.querySelector<HTMLElement>("#project-list .count")!;
   const status = document.getElementById("result-count")!;
+  const toggle = document.querySelector<HTMLButtonElement>(".show-projects")!;
+  const initialCount = 6;
+  let expanded = false;
   function filter() {
     const term = search.value.trim().toLowerCase();
+    const filtering = !!(term || select.value);
     let shown = 0;
-    for (const { row, text } of rows) {
-      row.hidden = (!!select.value && row.dataset.category !== select.value) || !text.includes(term);
+    for (const [index, { row, text }] of rows.entries()) {
+      row.hidden = filtering
+        ? (!!select.value && row.dataset.category !== select.value) || !text.includes(term)
+        : !expanded && index >= initialCount;
       if (!row.hidden) shown++;
     }
-    count.textContent = String(shown);
-    status.textContent = `${shown} ${shown === 1 ? "project" : "projects"} found`;
+    count.textContent = String(filtering ? shown : rows.length);
+    status.textContent = `Showing ${shown} of ${rows.length} projects`;
     empty.hidden = shown !== 0;
+    toggle.hidden = filtering || rows.length <= initialCount;
+    toggle.setAttribute("aria-expanded", String(expanded));
+    toggle.textContent = expanded ? "Show fewer projects" : `Show all ${rows.length} projects`;
   }
+  toggle.addEventListener("click", () => {
+    expanded = !expanded;
+    filter();
+    if (expanded) rows[initialCount].row.querySelector("summary")!.focus({ preventScroll: true });
+    else toggle.scrollIntoView({ block: "nearest" });
+  });
+  filter();
   select.addEventListener("change", filter);
   search.addEventListener("input", filter);
   empty.querySelector("button")!.addEventListener("click", () => {

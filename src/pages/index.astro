@@ -4,8 +4,8 @@ import Intro from "../components/Intro.astro";
 import Mark from "../components/Mark.astro";
 import Projects from "../components/Projects.astro";
 import About from "../components/About.astro";
-import Links from "../components/Links.astro";
-import { profile, contact, hackathons } from "../data/portfolio";
+import Hackathons from "../components/Hackathons.astro";
+import { profile } from "../data/portfolio";
 
 const sections = [
   { id: "projects", name: "Projects", icon: "folder" },
@@ -13,7 +13,6 @@ const sections = [
   { id: "about", name: "About", icon: "face" },
 ] as const;
 const title = profile.name + " | Full-stack engineering and applied AI";
-const devpost = contact.find(link => link.label === "Devpost" && link.enabled);
 ---
 <!doctype html>
 <html lang="en">
@@ -56,23 +55,7 @@ const devpost = contact.find(link => link.label === "Devpost" && link.enabled);
           <Projects />
         </section>
         <section id="hackathons" class="panel timeline" aria-label="Hackathons">
-          <div class="timeline-head">
-            <h2>Hackathons <span class="count">{hackathons.length}</span></h2>
-            {devpost && <Links subject={profile.name} links={[devpost]} />}
-          </div>
-          {hackathons.map(event => (
-            <article>
-              <div class="event-meta">
-                <span class="context">{event.date}</span>
-                {event.result && <span class="distinction"><Mark name="trophy" />{event.result}</span>}
-              </div>
-              <div>
-                <h3>{event.title}</h3>
-                <p>{event.summary}</p>
-                <Links links={event.links} subject={event.title} />
-              </div>
-            </article>
-          ))}
+          <Hackathons />
         </section>
         <section id="about" class="panel" aria-label="About">
           <About />

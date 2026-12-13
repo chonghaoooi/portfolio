@@ -1,0 +1,59 @@
+---
+import { contact, hackathons, profile, results } from "../data/portfolio";
+import Links from "./Links.astro";
+import Mark from "./Mark.astro";
+
+const devpost = contact.find(link => link.label === "Devpost" && link.enabled);
+const events = hackathons.filter(event => !event.result);
+---
+<div class="timeline-head">
+  <h2>Hackathon results</h2>
+  {devpost && <Links subject={profile.name} links={[devpost]} />}
+</div>
+<div class="results">
+  {results.map(({ title, track, date, result, project, summary, links }) => (
+    <article>
+      <span class="distinction"><Mark name="trophy" />{result}</span>
+      <h3>{project}</h3>
+      <p class="event">{[title, track].filter(Boolean).join(" · ")}</p>
+      <p class="context">{date}</p>
+      <p class="summary">{summary}</p>
+      <Links links={links} subject={title} />
+    </article>
+  ))}
+</div>
+<h2 class="archive">Other events <span class="count">{events.length}</span></h2>
+{events.map(event => (
+  <details class="disclosure">
+    <summary>
+      <span class="context">{event.date}</span>
+      <strong>{event.title}</strong>
+    </summary>
+    <div>
+      <p>{event.summary}</p>
+      <Links links={event.links} subject={event.title} />
+    </div>
+  </details>
+))}
+
+<style>
+  .results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); margin-top: 20px; }
+  article { display: flex; flex-direction: column; align-items: start; }
+  article + article { border-left: 1px solid var(--rule); padding-left: var(--gutter); }
+  h3 { margin: 14px 0 5px; font-size: 1.65rem; }
+  .event { color: var(--ink); font-weight: 600; font-size: .93rem; }
+  .summary { margin: 12px 0; font-size: .94rem; }
+  article :global(.links) { margin-top: auto; }
+  .archive { display: flex; gap: 10px; align-items: center; margin: 34px 0 17px; font-size: 1.3rem; }
+  summary { display: grid; grid-template-columns: 128px 1fr auto; align-items: center; gap: 12px; }
+  details div { padding: 0 26px 14px 140px; font-size: .94rem; }
+  details p { margin-bottom: 5px; }
+  @media (max-width: 690px) {
+    .results { grid-template-columns: 1fr; }
+    article + article { padding: 18px 0 0; border: none; border-top: 1px solid var(--rule); }
+    .archive { margin-top: 24px; }
+    summary { grid-template-columns: 1fr auto; gap: 2px 8px; }
+    summary::after { grid-column: 2; grid-row: 1 / 3; }
+    details div { padding-left: 0; }
+  }
+</style>

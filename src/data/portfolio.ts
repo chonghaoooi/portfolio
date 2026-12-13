@@ -33,6 +33,8 @@ export type Project = {
 
 type Hackathon = {
   title: string;
+  project?: string;
+  track?: string;
   date: string;
   result?: string;
   summary: string;
@@ -41,8 +43,8 @@ type Hackathon = {
 
 export const profile = {
   name: "Ooi Chong Hao",
-  intro: "I build full-stack apps and AI tools with TypeScript, Python and PostgreSQL. I study AI and Analytics at Singapore Polytechnic.",
-  availability: "I’m looking for a 22-week AI or full-stack internship in Vietnam starting in March 2027.",
+  intro: "Full-stack developer focused on applied AI.",
+  availability: "Seeking a 22-week internship in Vietnam from March 2027 in AI or full-stack development.",
   photo: { src: "/profile.jpg", alt: "Ooi Chong Hao" },
   description:
     "Ooi Chong Hao’s engineering portfolio. Explore full-stack systems, applied AI and machine learning projects, with code, tests and competition results.",
@@ -56,11 +58,7 @@ export const contact: Link[] = [
   { label: "ooich12345@gmail.com", href: "mailto:ooich12345@gmail.com", enabled: true },
 ];
 
-export const about = [
-  "I’m Chong Hao, a second-year IT student at Singapore Polytechnic. I work across the database, API and interface. I’m especially interested in how software behaves when two requests arrive together or an AI task takes longer than expected.",
-  "For EventNest, I wrote a test that sends 15 simultaneous requests for the last seat. For MemWorker, I built a way to turn a spoken request into a reminder while background workers handle the slower AI tasks.",
-  "I also teach Swift and SwiftUI through the Apple Developer Society and help people get started with local AI tools. I speak English and Mandarin.",
-];
+export const about = "I’m a second-year IT student at Singapore Polytechnic. I build full-stack apps and AI tools with TypeScript, Python and PostgreSQL.";
 
 export const education = {
   school: "Singapore Polytechnic",
@@ -77,6 +75,10 @@ export const education = {
 };
 
 export const roomGallery = "https://justbuildlah-gallery.vercel.app/#p148";
+const roomEvent = "JustBuildLah 2026";
+const roomTrack = "Prompt Builders";
+export const roomContext = `${roomEvent} · ${roomTrack}`;
+export const roomPlacement = "1st out of 110 submissions";
 export const roomRepository = "https://github.com/chonghaoooi/ROOM_HUNTERS";
 export const roomDemo = "https://www.youtube.com/shorts/PHAXNBpxS7M";
 
@@ -85,14 +87,14 @@ export const projects: Project[] = [
     title: "Room Hunters",
     icon: "pad",
     category: "Games",
-    context: "JustBuildLah 2026",
-    result: "Prompt Builders winner",
+    context: roomContext,
+    result: roomPlacement,
     date: "Dec 2026",
-    summary: "I mapped AI detections onto phone camera views and tested how multiplayer scoring handles retries.",
+    summary: "Camera overlays and tests for duplicate scores",
     highlight: {
       cover: "room-hunters",
       article: "/projects/room-hunters/",
-      text: "Shaun Phing and I built a multiplayer scavenger hunt using Gemini and a phone camera.",
+      text: "A multiplayer scavenger hunt where Gemini checks what players find on camera.",
     },
     points: [
       "I mapped object coordinates from the camera frame onto the cropped phone display. When objects overlap, a tap selects the smaller, more specific item first.",
@@ -113,14 +115,14 @@ export const projects: Project[] = [
     title: "MemWorker",
     highlight: {
       cover: "memworker",
-      text: "I built a parser that turns spoken requests in case notes into reminders with due dates.",
+      text: "A voice assistant for youth workers. My parser turns spoken requests into reminders.",
     },
     icon: "fox",
     category: "AI",
     context: "Dell InnovateDash 2026",
     result: "Finalist",
     date: "Jun 2026",
-    summary: "I built the transcript parser that extracts follow-up tasks for youth workers.",
+    summary: "Turning spoken case notes into reminders",
     points: [
       "When a youth worker says “Remind me to call tomorrow,” the parser finds the action and due date. Explicit requests go straight to the inbox. Other follow-ups appear for review.",
       "I connected saved reminders to the React Native case notes screen so workers can see which actions they’ve already added.",
@@ -138,16 +140,16 @@ export const projects: Project[] = [
     title: "AgniBot",
     highlight: {
       cover: "agnibot",
-      text: "I moved memory search into SQL so the assistant can find facts beyond the latest 200. I also built a turn-by-turn debugger.",
+      text: "I moved memory search into SQL so the assistant can recall facts beyond its last 200.",
     },
     icon: "bot",
     category: "AI",
     context: "Personal project with three friends",
     date: "Oct 2026 to present",
-    summary: "I fixed a memory search bug that made older facts invisible and built a debugger for AI conversations.",
+    summary: "SQL memory search and a turn-by-turn AI debugger",
     points: [
       "The search loaded the 200 most recent facts and filtered them in JavaScript. I moved matching into SQL so the limit applies after the search. Older facts can now appear in the results.",
-      "I built a debugger that shows the model calls, tool calls and stop reason for each turn. Owners can trace where a conversation failed.",
+      "I built a debugger that shows model calls, tool calls and the stop reason for each turn.",
       "I added OAuth sign-in with PKCE, token renewal and onboarding so users can connect a ChatGPT subscription without an API key.",
     ],
     stack: ["TypeScript", "Bun", "React", "SwiftUI"],
@@ -165,10 +167,10 @@ export const projects: Project[] = [
     category: "Full stack",
     context: "Team school project",
     date: "Nov 2026 to present",
-    summary: "I used PostgreSQL row locks to prevent double bookings when people compete for the last seat.",
+    summary: "15 requests for one seat, one confirmed booking",
     points: [
       "I wrapped the capacity check and RSVP insert in one transaction. SELECT FOR UPDATE locks the event row, so the next request checks the updated attendee count.",
-      "I wrote a concurrency test that sends 15 requests for one seat. It checks for one successful booking (HTTP 201) and 14 conflicts (HTTP 409).",
+      "My test sends 15 simultaneous requests for one seat. It expects one booking (HTTP 201) and 14 conflicts (HTTP 409).",
       "I built sign-in, attendee and organiser permissions, community subscriptions and an iCalendar feed for Apple and Google Calendar.",
       "I set up GitHub Actions to run lint and tests with an 80% coverage threshold. The suite uses Jest, Supertest and Playwright.",
     ],
@@ -188,26 +190,26 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "Machine Fault & Property Price Prediction",
+    title: "Fault detection & property pricing",
     icon: "graph",
     category: "Data",
     context: "AI & ML coursework",
     date: "Nov 2026",
-    summary: "My fault classifier scored 0.267 PR-AUC against a 0.058 baseline. My price model cut test MAE by 53%.",
+    summary: "66% fault recall and a 53% drop in price prediction MAE",
     points: [
-      "I compared four classifiers and tuned a Random Forest to predict rare machine faults, which are 5.8% of records. On the held-out test set, PR-AUC was 0.267 against a 0.058 baseline. The model caught 66% of faults at 24% precision.",
-      "I compared five regression models for property prices. The final linear regression cut test MAE by 53% against the best baseline, with an R² of 0.74.",
+      "I tuned a Random Forest for rare faults. Test PR-AUC reached 0.267 against a 0.058 baseline, with 66% recall at 24% precision.",
+      "Of five property price models, linear regression cut test MAE by 53% against the best baseline, with an R² of 0.74.",
     ],
     stack: ["Python", "pandas", "scikit-learn"],
     links: [],
   },
   {
-    title: "AI-Assisted Reporting & Email Automation",
+    title: "AI reporting & email automation",
     icon: "letter",
     category: "AI",
     context: "Three-person team project",
     date: "Jul 2026 to Aug 2026",
-    summary: "I built a 14-step UiPath workflow that checks GPT classifications before preparing a report for approval.",
+    summary: "A 14-step workflow with human approval for AI reports",
     points: [
       "I led the UiPath workflow that downloads data, checks the team’s Python analysis and generates a Word report. A person approves the Outlook email before it goes out.",
       "I integrated two GPT-5.1 steps that classify 34 ambiguous degree titles and draft the summary email.",
@@ -224,9 +226,9 @@ export const projects: Project[] = [
     category: "Full stack",
     context: "Academic project, Back-End Development",
     date: "Jan to Feb 2026",
-    summary: "I built 25 REST endpoints and a ten-table MySQL database for a wellness game.",
+    summary: "25 REST endpoints for a story-driven wellness game",
     points: [
-      "Players complete wellness challenges to unlock clues in a detective story with multiple endings.",
+      "I built the API and a ten-table MySQL database. Players complete wellness challenges to unlock clues in a detective story.",
       "I protected 18 routes with JWT authentication, hashed passwords with bcrypt and parameterised the SQL queries.",
     ],
     stack: ["Node.js", "Express", "MySQL"],
@@ -245,13 +247,13 @@ export const projects: Project[] = [
     title: "kaki",
     highlight: {
       cover: "kaki",
-      text: "I built a campus app demo and tested how mobile gestures, scrolling and keyboard transitions interact.",
+      text: "A campus app for finding mentors and planning activities. I built the demo and tested touch gestures.",
     },
     icon: "people",
     category: "Full stack",
     context: "Edu2030 Vibe Hackathon and CSC Back-to-School Hackathon",
     date: "Sep 2026",
-    summary: "I built a mobile demo and tested how swipes, taps and keyboard transitions interact.",
+    summary: "Mobile gesture tests for a campus app",
     points: [
       "The campus app helps students plan activities and find mentors. I built a browser demo with a fictional campus, seeded conversations and local state for saved activities.",
       "The Playwright tests distinguish a tap from a horizontal drag and check that vertical swipes over a carousel scroll the page.",
@@ -270,7 +272,7 @@ export const projects: Project[] = [
     category: "AI",
     context: "TheFirst Spark 2026: Youth Symposium",
     date: "Jun 2026",
-    summary: "I made AI-generated career roadmaps persist after onboarding.",
+    summary: "Saved AI career plans that learners can resume",
     points: [
       "Our app pairs branching career paths with interactive coding lessons. I saved the generated steps so learners could resume without regenerating their plan.",
     ],
@@ -285,7 +287,7 @@ export const projects: Project[] = [
     icon: "bot",
     category: "AI",
     context: "Personal project",
-    summary: "I combined Playwright, Tesseract OCR and a local language model to turn event notices into Discord reminders.",
+    summary: "Event notices to Discord reminders with OCR and a local AI model",
     points: [
       "I used Playwright to render public forms and Tesseract to read screenshots. The bot passes the extracted text to Ollama to identify the event details.",
     ],
@@ -296,33 +298,12 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "Sunset Shift",
-    icon: "car",
-    category: "Games",
-    context: "Browser game",
-    date: "Dec 2026",
-    summary: "I built a Canvas racer with a fixed physics step, synthesised audio and local time trials.",
-    highlight: {
-      cover: "sunset-shift",
-      text: "I separated the 120 Hz driving simulation from the Canvas rendering loop and used Web Audio for the soundtrack.",
-    },
-    points: [
-      "The simulation advances in 1/120-second steps. Rendering runs on requestAnimationFrame, so the physics step stays the same across different display refresh rates.",
-      "I used Web Audio for the soundtrack and localStorage for saved progress. Keyboard and touch controls share the same three tracks.",
-    ],
-    stack: ["JavaScript", "Canvas", "Web Audio"],
-    links: [
-      { label: "Play game", href: "https://chonghaoooi.github.io/sunset-shift/", enabled: true },
-      { label: "Code", href: "https://github.com/chonghaoooi/sunset-shift", enabled: true },
-    ],
-  },
-  {
     title: "Restaurant Ordering System",
     icon: "food",
     category: "Full stack",
     context: "Individual school project",
     date: "Jun 2026 to Aug 2026",
-    summary: "I put checkout and purchase verification in PostgreSQL stored procedures.",
+    summary: "Transactional checkout and purchase verification in PostgreSQL",
     points: [
       "I built transaction-safe checkout and purchase-verified review rules in PostgreSQL stored procedures.",
       "I evaluated indexes with query plans.",
@@ -336,7 +317,7 @@ export const projects: Project[] = [
     category: "Data",
     context: "Academic project, Programming for Data Analytics",
     date: "Apr to Jun 2026",
-    summary: "I normalised salaries across 123,849 job postings to compare pay by seniority and remote status.",
+    summary: "Normalising salaries in a dataset of 123,849 job postings",
     points: [
       "I cleaned and merged course-provided data on 123,849 job postings. Converting mixed pay periods into annual salaries left 27,556 usable rows.",
       "Median salary rose from USD 48,880 for internships to USD 191,270 for executives.",
@@ -349,7 +330,7 @@ export const projects: Project[] = [
     icon: "terminal",
     category: "AI",
     context: "AgniAnt team project, in progress",
-    summary: "A team project that traces the impact of a code change across callers and API contracts.",
+    summary: "Tracing API changes across callers and contracts",
     points: [
       "The review pipeline compares model findings with a deterministic baseline that checks for broken contracts and calls to removed functions.",
     ],
@@ -362,7 +343,7 @@ export const projects: Project[] = [
     category: "Security",
     context: "Secure Coding coursework, pair project",
     date: "Jul to Aug 2026",
-    summary: "Our review covered the OWASP Top 10 and documented ten findings across five categories.",
+    summary: "10 findings across five OWASP categories",
     points: [
       "We documented 10 findings across five categories and proposed fixes, including parameterised queries for database access.",
     ],
@@ -374,9 +355,9 @@ export const projects: Project[] = [
     icon: "terminal",
     category: "AI",
     context: "Team project, GitHub contributor",
-    summary: "I added model selection to the app generation workflow and prepared the API for Railway.",
+    summary: "Model selection and Railway deployment for an app generator",
     points: [
-      "The team built a workflow that uses market research to generate and deploy a Next.js app with human approval.",
+      "I added model selection and prepared the API for Railway. Our workflow turns market research into a Next.js app that a person approves before deployment.",
     ],
     stack: ["Next.js", "Node.js", "PostgreSQL", "Railway"],
     links: [
@@ -390,8 +371,8 @@ export const projects: Project[] = [
     category: "AI",
     context: "Ralphthon @SG",
     date: "May 2026",
-    summary: "Our prototype structured bug reports as GitHub issues and assigned them based on developer availability.",
-    points: [],
+    summary: "Routing GitHub issues by developer workload",
+    points: ["Our prototype turned free-text bug reports into GitHub issues and assigned them based on developer availability."],
     stack: [],
     links: [
       { label: "Team recap", href: "https://www.linkedin.com/posts/cj-tee_today-i-and-friends-yeddula-nachiketh-reddy-activity-7461801348322234368-y_d7", enabled: true },
@@ -403,7 +384,7 @@ export const projects: Project[] = [
     category: "AI",
     context: "OCBC Ignite Challenge 2026",
     date: "Oct 2026",
-    summary: "I built a browser-based review dashboard for simulated banking agents.",
+    summary: "A review dashboard for simulated banking agents",
     points: [
       "Bank staff can inspect the evidence behind a scripted draft, make a decision and follow the activity stream across two tabs. The demo uses simulated data.",
     ],
@@ -419,9 +400,9 @@ export const projects: Project[] = [
     icon: "heart",
     category: "Full stack",
     context: "Personal project",
-    summary: "I added a read-only MCP endpoint to a fitness tracker for meals, workouts and step counts.",
+    summary: "Read-only MCP access to workouts, meals and steps",
     points: [
-      "I added tools for reading activity history and a user’s own posts, alongside the tracker’s existing web and mobile views.",
+      "I added MCP tools for reading activity history and a user’s own posts, alongside the tracker’s existing web and mobile views.",
     ],
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Capacitor"],
     links: [
@@ -434,9 +415,9 @@ export const projects: Project[] = [
     icon: "pencil",
     category: "Tools",
     context: "Browser extension",
-    summary: "I built a Manifest V3 extension that fills empty fields from a local profile.",
+    summary: "A browser extension that fills blank fields from a local profile",
     points: [
-      "I used chrome.storage.local for the profile and added support for dropdowns, grouped checkboxes and split date and time fields. The extension leaves existing answers intact.",
+      "I stored the profile in chrome.storage.local and built the extension with Manifest V3. It fills dropdowns, grouped checkboxes and split date and time fields while preserving existing answers.",
     ],
     stack: ["TypeScript", "Browser extensions"],
     links: [{ label: "Code", href: "https://github.com/chonghaoooi/auto-fill-forms", enabled: true }],
@@ -447,7 +428,7 @@ export const projects: Project[] = [
     category: "Full stack",
     context: ".exploreSWE team project",
     date: "Aug 2026",
-    summary: "I wrote and tested trading behaviour analysis for a real-time investing simulator.",
+    summary: "Detecting trading patterns in a real-time simulator",
     points: [
       "I built the Portfolio Therapist interface and rules for detecting trading patterns. One rule flags a purchase after a price rise of at least 15% when the price is in the top tenth of its recent range.",
     ],
@@ -464,7 +445,7 @@ export const projects: Project[] = [
     category: "AI",
     context: "Personal infrastructure",
     date: "Nov 2026",
-    summary: "I built a Node.js gateway with per-user access controls, usage tracking and service monitoring.",
+    summary: "Per-user access controls, usage tracking and service health",
     points: [
       "Tailscale connects my devices to the gateway. I added a dashboard to inspect usage and a monitor to track service health.",
     ],
@@ -476,7 +457,7 @@ export const projects: Project[] = [
     icon: "windows",
     category: "Tools",
     context: "Desktop utilities",
-    summary: "I built two always-on-top Windows utilities for keeping a photo or website visible while switching apps.",
+    summary: "Always-on-top windows for photos and websites",
     points: [],
     stack: ["Windows"],
     links: [{ label: "Code", href: "https://github.com/chonghaoooi/Picture-in-Picture-EVERYTHING", enabled: true }],
@@ -487,7 +468,7 @@ export const projects: Project[] = [
     category: "Data",
     context: "BuildingBloCS March Conference",
     date: "Mar 2025",
-    summary: "Our team visualised bird population trends and possible threats to different species.",
+    summary: "A dashboard for bird populations and biodiversity threats",
     points: [],
     stack: ["Python", "Streamlit", "Matplotlib", "seaborn"],
     links: [{ label: "Devpost", href: "https://devpost.com/software/refactored", enabled: true }],
@@ -498,15 +479,15 @@ const linkedInProfile = contact[0].href;
 
 export const hackathons: Hackathon[] = [
   {
-    title: "JustBuildLah with Gemini 4 for Everyone",
+    title: roomEvent,
+    project: "Room Hunters",
+    track: roomTrack,
     date: "5 Dec 2026",
-    result: "Winner",
-    summary: "Shaun Phing and I won the Prompt Builders track with ROOM HUNTERS. I mapped camera detections to the phone display and tested multiplayer scoring.",
+    result: roomPlacement,
+    summary: "Shaun Phing and I built a multiplayer scavenger hunt. I aligned the camera overlays and tested scoring retries.",
     links: [
       { label: "Case study", href: "/projects/room-hunters/", enabled: true },
       { label: "Official result", href: roomGallery, enabled: true },
-      { label: "Demo video", href: roomDemo, enabled: true },
-      { label: "Project", href: roomRepository, enabled: true },
     ],
   },
   {
@@ -544,14 +525,14 @@ export const hackathons: Hackathon[] = [
     links: [{ label: "Submission", href: "https://devpost.com/software/roadrunners-zojclf", enabled: true }],
   },
   {
-    title: "Dell InnovateDash",
+    title: "Dell InnovateDash 2026",
+    project: "MemWorker",
     date: "Jun 2026",
     result: "Finalist",
-    summary: "For MemWorker, I built the transcript parser that turns spoken requests into reminders. Our team used Redis workers to process recordings without blocking the API.",
+    summary: "I built a parser that turns spoken case notes into reminders for youth workers.",
     links: [
       { label: "My code", href: "https://github.com/NachikethReddyY/MemWorker/commit/5047065e442b051af7b74fa41cdecae36649a2b8", enabled: true },
       { label: "Finals recap", href: "https://www.linkedin.com/posts/chong-hao-ooi_dellinnovatedash-singaporepolytechnic-activity-7477126193058566144-77yX", enabled: true },
-      { label: "Project", href: "https://github.com/NachikethReddyY/MemWorker", enabled: true },
     ],
   },
   {
@@ -585,19 +566,21 @@ export const hackathons: Hackathon[] = [
   },
 ];
 
+export const results = hackathons.filter(event => event.result);
+
 export const skills = [
   { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "SQL", "Swift"] },
-  { group: "Frontend and mobile", items: ["React", "React Native", "Expo", "SwiftUI"] },
+  { group: "Frontend & mobile", items: ["React", "React Native", "Expo", "SwiftUI"] },
   {
-    group: "Backend and data",
+    group: "Backend & data",
     items: ["Node.js", "Express", "Bun", "REST APIs", "PostgreSQL", "MySQL", "Prisma", "Supabase", "Redis", "OAuth", "JWT", "Session auth"],
   },
   {
-    group: "AI and ML",
+    group: "AI & ML",
     items: ["LLM APIs", "RAG with vector embeddings", "scikit-learn", "pandas", "Matplotlib", "Tesseract OCR"],
   },
   {
-    group: "Testing, DevOps and automation",
+    group: "Testing & DevOps",
     items: ["Jest", "Supertest", "Playwright", "GitHub Actions", "Docker", "Vercel", "Railway", "Git/GitHub", "UiPath"],
   },
   {
@@ -612,8 +595,8 @@ export const experience = [
     org: "Apple Developer Society, Singapore Polytechnic",
     date: "Jun 2026 to present",
     points: [
-      "I mentored a five-person team through a five-day Swift bootcamp and taught Swift and SwiftUI. The team's iOS app was shown at Apple Developer Academy Singapore.",
-      "I helped plan and deliver a local AI agents workshop on MLX and Core ML, and mentored about 20 participants during the hands-on activities.",
+      "I taught Swift and SwiftUI to a team of five. They showcased their iOS app at Apple Developer Academy Singapore.",
+      "I co-organised a local AI workshop on MLX and Core ML and mentored about 20 participants.",
     ],
   },
   {
@@ -650,7 +633,7 @@ export const certifications = [
     items: ["Introduction & Intermediate Python", "Supervised Learning with scikit-learn"],
   },
   {
-    group: "Awards and other",
-    items: ["JustBuildLah 2026 · Prompt Builders winner", "Dell InnovateDash 2026 · Finalist", "UiPath automation certification", "AI4I Literacy in AI"],
+    group: "Other certifications",
+    items: ["UiPath automation certification", "AI4I Literacy in AI"],
   },
 ];

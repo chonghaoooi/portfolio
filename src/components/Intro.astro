@@ -11,6 +11,7 @@ const logos: Record<string, string> = {
   <div class="intro-copy">
     <h1>{profile.name.replace("Chong Hao", "Chong\u00a0Hao")}<span aria-hidden="true">.</span></h1>
     <p>{profile.intro}</p>
+    <p class="school">AI &amp; Analytics at Singapore Polytechnic</p>
     <nav class="contact" aria-label="Contact and profiles">
       {contact.filter(link => link.enabled && link.label !== "Devpost").map(({ label, href }) => (
         <a href={href} {...(!href.startsWith("mailto:") && {target: "_blank", rel: "noopener noreferrer"})}>

@@ -23,7 +23,12 @@ const picks = projects.flatMap(project => {
         </a>
         <div class="pitch">
           <h2>{title}</h2>
-          {result && <span class="distinction"><Mark name="trophy" />{context} · {result}</span>}
+          {result && (
+            <span class="distinction">
+              <Mark name="trophy" />
+              <span><strong>{result}</strong><span>{context}</span></span>
+            </span>
+          )}
           <p>{text}</p>
           <Links links={links} subject={title} />
         </div>

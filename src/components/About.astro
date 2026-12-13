@@ -1,62 +1,52 @@
 ---
-import { about, education, experience, profile, contact } from "../data/portfolio";
-const email = contact.find(link => link.enabled && link.href.startsWith("mailto:"));
+import { about, education, experience } from "../data/portfolio";
 ---
-<img class="portrait" src={profile.photo.src} alt={profile.photo.alt} width="200" height="200" />
 <h2 id="bio-heading">About me</h2>
 <p class="bio">{about}</p>
-<details class="disclosure background">
-  <summary>Education &amp; experience</summary>
-  <div class="education">
-    <h3>{education.school}</h3>
-    <p>{education.award}</p>
-    <p class="context">{education.dates} · GPA {education.gpa}</p>
-    <ul class="stack">{education.modules.map(item => <li>{item}</li>)}</ul>
-    <p>Languages spoken: English and Mandarin</p>
-  </div>
-  {experience.map(item => (
-    <section>
-      <h3>{item.role}</h3>
-      <p>{item.org}</p>
-      <p class="context">{item.date}</p>
-      <ul class="points">{item.points.map(text => <li>{text}</li>)}</ul>
-    </section>
-  ))}
-</details>
-<p class="availability">{profile.availability} {email && <a href={email.href}>Email me</a>}</p>
-
+<div class="actions">
+  <a href="#projects"><span><span class="jump-label">Jump to </span>projects</span>
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-6-6 6 6 6-6" /></svg>
+  </a>
+  <details class="disclosure background">
+    <summary>Education &amp; experience</summary>
+    <div class="education">
+      <h3>{education.school}</h3>
+      <p>{education.award}</p>
+      <p class="context">{education.dates} · GPA {education.gpa}</p>
+      <ul class="stack">{education.modules.map(item => <li>{item}</li>)}</ul>
+      <p>Languages spoken: English and Mandarin</p>
+    </div>
+    {experience.map(item => (
+      <section>
+        <h3>{item.role}</h3>
+        <p>{item.org}</p>
+        <p class="context">{item.date}</p>
+        <ul class="points">{item.points.map(text => <li>{text}</li>)}</ul>
+      </section>
+    ))}
+  </details>
+</div>
 <style>
-  .portrait {
-    float: right;
-    width: 116px;
-    margin: 2px 4px 14px 26px;
-    border: 2px solid var(--ink);
-    border-radius: 12px;
-    box-shadow: 4px 4px #ffd679;
-  }
-  .bio { margin-top: 12px; }
-  .background { border: none; font-size: .92rem; }
-  .background summary {
-    display: flex;
-    align-items: center;
-    width: fit-content;
-    gap: 11px;
-    font-weight: 700;
-    padding: 11px 4px 11px 0;
-  }
+  .bio { margin-top: 12px; color: #34415a; font-size: clamp(1rem, 1.64vw, 1.12rem); line-height: 1.6; }
+  .actions { display: flow-root; margin-top: 8px; }
+  .actions a, .background summary { display: flex; align-items: center; gap: 7px; font-weight: 690; font-size: .92rem; padding-block: 8px; }
+  .actions a { float: left; color: var(--blue); margin-right: 24px; }
+  .actions a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .background { border: none; font-size: .93rem; }
+  .background summary { color: var(--muted); gap: 10px; width: fit-content; }
   .background summary::after { width: 7px; height: 7px; }
   .background summary:hover { color: var(--blue); }
-  .education { clear: both; }
-  .education, section { border-top: 1px solid var(--rule); padding-block: 17px; }
+  .education, section { clear: both; border-top: 1px solid var(--rule); padding-block: 17px; }
   h3 { margin-bottom: 4px; font-size: 1.1rem; }
   .stack { margin: 10px 0; }
   .context { margin-top: 3px; }
   .points { margin-top: 10px; }
-  .availability { clear: both; padding: 10px 14px; margin-top: 6px; background: #f1f6ff; border-left: 3px solid #709afa; font-size: .93rem; }
-  .availability a { white-space: nowrap; }
-  @media (max-width: 620px) {
-    .portrait { width: 84px; margin-left: 15px; }
-    .bio { font-size: .96rem; }
-    .availability { font-size: .88rem; }
+  @media (max-width: 430px) {
+    .actions a { margin-right: 14px; }
+    .actions a, .background summary { font-size: .83rem; }
+  }
+  @container (max-width: 330px) {
+    .jump-label { display: none; }
+    .actions a { text-transform: capitalize; }
   }
 </style>

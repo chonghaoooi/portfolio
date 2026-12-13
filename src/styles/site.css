@@ -64,82 +64,54 @@ p { color: var(--body); text-wrap: pretty; }
   white-space: nowrap;
 }
 
-/* The original A4-width page and quarter-height introduction. */
-.page { width: min(210mm, 100% - 44px); margin-inline: auto; }
-.intro {
-  display: grid;
-  grid-template-columns: 1fr 41%;
-  gap: 14px;
-  align-items: center;
-  min-height: 25svh;
-  padding: 18px 0 20px 5px;
-}
-.intro-copy { padding-top: 8px; }
 h1 { font-size: clamp(2.6rem, 6.8vw, 3.58rem); letter-spacing: -.056em; font-weight: 800; }
 h1 span { color: var(--blue); }
-.intro-copy p { margin-top: 10px; color: var(--ink); font-size: 1.11rem; font-weight: 625; letter-spacing: -.015em; }
-.intro-copy .school { margin-top: 2px; color: var(--muted); font-size: .96rem; font-weight: 450; letter-spacing: 0; }
-.contact, .contact a, .links, .links a {
-  display: flex;
-  align-items: center;
-}
-.contact { gap: 23px; margin-top: 9px; }
-.contact a { font-weight: 700; font-size: .9rem; gap: 7px; min-height: 38px; }
-.contact svg { width: 18px; height: 18px; }
-.skyline img { width: 100%; }
+.links, .links a { display: flex; align-items: center; }
 
-main {
+/* Gallery and case study */
+.page { width: min(210mm, 100% - 44px); margin-inline: auto; }
+.page main {
   min-height: calc(75svh - 1rem);
   border: 2px solid var(--ink);
   background: var(--paper);
   border-radius: 17px;
   box-shadow: 0 4px 0 #bdc9ec, 0 6px 0 var(--ink), 0 14px 30px #1b2c5b0d;
 }
-.bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  background-color: #f7f9ff;
-  border-radius: 15px 15px 0 0;
-  border-bottom: 1.5px solid var(--ink);
-  padding: 0 var(--gutter);
+
+/* The profile and the reading column share one page scroll. */
+html:has(.home) { background: #fffefa; scroll-padding-top: 24px; }
+.home {
+  --ink: #182343;
+  --body: #444f68;
+  --blue: #2455d2;
+  --rule: #dce3ec;
+  --inset: clamp(36px, 5vw, 60px);
+  background: #fffefa;
 }
-.bar nav, .bar a, .place { display: flex; align-items: center; }
-.bar nav { gap: 21px; }
-.bar a {
-  position: relative;
-  min-height: 59px;
-  padding: 0 2px;
-  gap: 6px;
-  font-size: .95rem;
-  font-weight: 700;
-  letter-spacing: -.02em;
+.portfolio {
+  width: min(1040px, 91%);
+  margin: auto;
+  padding-top: var(--inset);
+  display: grid;
+  grid-template-columns: 28% minmax(0, 1fr);
+  column-gap: 7%;
+  align-items: start;
 }
-.bar .mark { width: 18px; height: 18px; }
-.bar [aria-current] { color: var(--blue); }
-.bar [aria-current]::after {
-  content: "";
-  background: #3c6ef5;
-  height: 4px;
-  position: absolute;
-  inset: auto -3px 0;
-  border-radius: 2px 2px 0 0;
+.portfolio main { container-type: inline-size; min-width: 0; }
+.panel h2 { font-size: clamp(1.45rem, 2.7vw, 1.88rem); line-height: 1.1; letter-spacing: -.042em; }
+#photos { margin-top: 21px; }
+#skills, #projects, #hackathons, .home footer {
+  margin-top: 30px;
+  padding-top: 32px;
+  border-top: 1px solid var(--rule);
 }
-.place { gap: 7px; font: 500 .75rem var(--mono); color: var(--body); }
-.place .mark { color: #d57904; }
-.place time { color: var(--ink); }
-.panel {
-  margin-inline: var(--gutter);
-  padding-block: clamp(24px, 4vw, 32px);
-  scroll-margin-top: -16px;
-}
-.panel + .panel { border-top: 1px solid var(--rule); }
-.panel.about { display: flow-root; padding-block: var(--gutter); }
-#skills { padding-bottom: 8px; }
+#projects { margin-top: 15px; }
 #projects-heading { margin-bottom: 22px; }
+.home footer { display: block; padding-inline: 0; }
+.home footer div { display: flex; justify-content: space-between; margin-top: 24px; }
+.home footer p { font-size: .96rem; max-width: 56ch; }
+.home footer p a { font-weight: 700; color: var(--blue); white-space: nowrap; }
+.home footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* The controls stay put as you move between projects. */
 .showcase {
@@ -291,7 +263,7 @@ input, select {
 input { font-weight: 450; width: 166px; padding: 0 9px 0 34px; }
 input::placeholder { color: var(--muted); }
 .empty { padding: 48px 0; text-align: center; }
-.empty button, .availability a { font-weight: 700; color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
+.empty button { font-weight: 700; color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
 .project { border-top: 1px solid var(--rule); }
 .project summary {
   display: flex;
@@ -350,31 +322,38 @@ input::placeholder { color: var(--muted); }
 footer { display: flex; justify-content: space-between; padding: 28px 4px; color: var(--muted); font-size: .85rem; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .artwork img, .project .pixel, .bar .mark { transition: transform 180ms ease-out; }
+  .artwork img, .project .pixel { transition: transform 180ms ease-out; }
   .artwork:hover img { transform: scale(1.035); }
-  .project summary:hover .pixel, .bar a:hover .mark { transform: translateY(-3px); }
+  .project summary:hover .pixel { transform: translateY(-3px); }
 }
 @media (max-width: 780px) {
   :root { --gutter: 20px; }
-  .showcase { --gap: 18px; --art-width: 46%; }
-  .bar nav { gap: 14px; }
-  .place { font-size: .72rem; }
-  .intro-copy p { font-size: .98rem; }
-  .intro-copy .school { font-size: .88rem; }
-  .pitch h3 { font-size: 1.85rem; }
-  .pitch p { font-size: .935rem; }
+}
+@media (max-width: 680px) {
+  .portfolio { display: block; padding-top: 27px; width: min(90%, 580px); }
+  #about { margin-top: 23px; }
+  #skills, #projects, #hackathons { margin-top: 21px; padding-top: 24px; }
+  #projects { margin-top: 9px; }
+  #photos { margin-top: 14px; }
+}
+@media (max-width: 570px) {
+  :root { --gutter: 16px; }
+  .page { width: calc(100% - 28px); }
+  .panel h2 { font-size: 1.36rem; }
+}
+@media (max-width: 380px) {
+  :root { --gutter: 12px; }
+}
+
+/* Project layouts depend on the width available beside the profile. */
+@container (max-width: 700px) {
+  .showcase { --gap: 20px; --art-width: 44%; }
+  .pitch h3 { font-size: 1.95rem; }
+  .pitch p { font-size: .94rem; }
   .pitch .links { gap: 12px; }
   .pitch .distinction { font-size: .75rem; }
 }
-@media (max-width: 740px) {
-  .place { display: none; }
-  .bar nav { width: 100%; justify-content: space-between; }
-}
-@media (max-width: 690px) {
-  .intro { gap: 6px; padding-left: 0; }
-  h1 { font-size: 6.3vw; }
-  .contact { gap: 14px; }
-  .contact a { font-size: .85rem; gap: 5px; }
+@container (max-width: 565px) {
   .showcase { padding-top: 45px; }
   .showcase .eyebrow { left: 0; }
   .spotlight { grid-template-columns: 1fr; gap: 16px; }
@@ -392,30 +371,10 @@ footer { display: flex; justify-content: space-between; padding: 28px 4px; color
   .tag { font-size: .75rem; }
   .tag::before { width: 6px; height: 6px; margin-right: 5px; }
   .project-detail { padding: 0 8px 19px 45px; }
-}
-@media (max-width: 620px) {
-  .bar { padding-inline: 12px; }
-  .bar nav { gap: 5px; }
-  .bar a { flex-direction: column; justify-content: center; min-height: 59px; font-size: .8rem; gap: 3px; padding: 0 3px; }
-  .bar .mark { width: 17px; height: 17px; }
-}
-@media (max-width: 570px) {
-  :root { --gutter: 16px; }
-  .page { width: calc(100% - 28px); }
-  .intro { display: block; position: relative; padding: 13px 3px 12px; }
-  .intro-copy { padding-top: 0; }
-  .intro-copy p { max-width: none; font-size: .96rem; margin-top: 4px; }
-  h1 { position: relative; width: 53%; font-size: min(9.2vw, 2.7rem); line-height: 1.04; padding-top: 2.4vw; min-height: 29.5vw; }
-  .skyline { position: absolute; width: 46%; top: 10px; right: 0; }
-  .contact { margin-top: 5px; gap: 19px; }
-  .panel h2 { font-size: 1.36rem; }
-  .panel.about { padding-block: 20px; }
-  .showcase { padding-top: 44px; }
   .slide-controls { gap: 8px; }
   .slide-controls button { width: 35px; height: 35px; }
   .slide-number { font-size: .78rem; }
   .eyebrow { font-size: .73rem; }
-  .pitch .links { gap: 18px; }
   .toolbar h3 { font-size: 1.17rem; }
   .filters { gap: 7px; }
   input, select { font-size: 16px; }
@@ -426,16 +385,10 @@ footer { display: flex; justify-content: space-between; padding: 28px 4px; color
   .row-copy strong { font-size: 1.08rem; }
   .project-detail { padding-left: 0; padding-right: 0; }
 }
-@media (max-width: 380px) {
-  :root { --gutter: 12px; }
-  .bar { padding-inline: 9px; }
-  .bar a { font-size: .735rem; padding-inline: 1px; }
-  .bar .mark { width: 16px; height: 16px; }
-  .contact { gap: 12px; }
+@container (max-width: 345px) {
   .filters { flex-wrap: wrap; }
   .search { flex-basis: 100%; }
   .filter, select { width: 100%; }
-  .pitch .links { gap: 12px; }
   .pitch .links a { font-size: .85rem; }
   .pitch .links a:first-child { padding-inline: 11px; }
   .timeline-head h2 { font-size: 1.26rem; }

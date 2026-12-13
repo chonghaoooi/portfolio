@@ -62,7 +62,7 @@ export const contact: Link[] = [
   { label: "ooich12345@gmail.com", href: "mailto:ooich12345@gmail.com", enabled: true },
 ];
 
-export const about = "I’m a second-year IT student at Singapore Polytechnic. I build apps with friends, from a scavenger hunt that uses your phone’s camera to a voice assistant for youth workers. I also mentor students learning SwiftUI.";
+export const about = "I’m a second-year IT student at Singapore Polytechnic, specialising in AI and Analytics. I build apps with friends and teach SwiftUI through our Apple Developer Society.";
 
 export const education = {
   school: "Singapore Polytechnic",
@@ -600,29 +600,71 @@ export const hackathons: Hackathon[] = [
 export const results = hackathons.filter(event => event.result);
 
 export const skills = [
-  { group: "Languages", icon: "code", items: ["TypeScript", "JavaScript", "Python", "SQL", "Swift"] },
-  { group: "Frontend & mobile", icon: "phone", items: ["React", "React Native", "Expo", "SwiftUI"] },
   {
-    group: "Backend & data",
+    group: "Languages",
+    icon: "code",
+    items: ["TypeScript", "JavaScript", "Python", "SQL", "Swift"],
+    project: "Room Hunters",
+    example: "I mapped camera coordinates to the cropped phone screen so taps select the right object.",
+    link: "Case study",
+  },
+  {
+    group: "Frontend & mobile",
+    icon: "phone",
+    items: ["React", "Next.js", "React Native", "Expo", "SwiftUI"],
+    project: "MemWorker",
+    example: "I linked reminders to React Native case notes so youth workers can see which follow-ups they’ve already saved.",
+    link: "My code",
+  },
+  {
+    group: "Backend & APIs",
+    icon: "server",
+    items: ["Node.js", "Express", "Bun", "REST APIs", "OAuth", "JWT", "Session auth"],
+    project: "Detective Noir",
+    example: "I built 25 REST endpoints for a detective game and protected 18 routes with JWT authentication.",
+    link: "Code",
+  },
+  {
+    group: "Databases & caching",
     icon: "data",
-    items: ["Node.js", "Express", "Bun", "REST APIs", "PostgreSQL", "MySQL", "Prisma", "Supabase", "Redis", "OAuth", "JWT", "Session auth"],
+    items: ["PostgreSQL", "MySQL", "SQLite", "Prisma", "Redis", "Supabase"],
+    project: "EventNest",
+    example: "I used a PostgreSQL row lock to prevent overbooking. In my test, 15 requests for the last seat produced one booking.",
   },
   {
-    group: "AI & ML",
+    group: "Applied AI",
     icon: "model",
-    items: ["LLM APIs", "RAG with vector embeddings", "scikit-learn", "pandas", "Matplotlib", "Tesseract OCR"],
+    items: ["LLM APIs", "RAG", "Vector embeddings", "MCP", "Tesseract OCR"],
+    project: "AgniBot",
+    example: "I built a debugger that traces model calls, tool calls and why the assistant stopped on each turn.",
+    link: "Debugger",
   },
   {
-    group: "Testing & DevOps",
+    group: "Data science & ML",
+    icon: "chart",
+    items: ["pandas", "scikit-learn", "Matplotlib", "Regression", "Classification"],
+    project: "Fault detection & property pricing",
+    example: "I compared five price models. Linear regression cut mean absolute error by 53% against the best baseline.",
+  },
+  {
+    group: "Testing & CI",
     icon: "check",
-    items: ["Jest", "Supertest", "Playwright", "GitHub Actions", "Docker", "Vercel", "Railway", "Git/GitHub", "UiPath"],
+    items: ["Jest", "Vitest", "Supertest", "Playwright", "GitHub Actions"],
+    project: "kaki",
+    example: "My Playwright tests distinguish taps from drags and check that vertical swipes over a carousel still scroll the page.",
+    link: "UI tests",
   },
   {
-    group: "Currently learning",
-    icon: "book",
-    items: ["AI agent frameworks", "CI/CD pipelines", "Agile and Scrum"],
+    group: "DevOps & automation",
+    icon: "cloud",
+    items: ["Docker", "Vercel", "Railway", "Git", "GitHub", "UiPath"],
+    project: "AI reporting & email automation",
+    example: "I built a UiPath workflow that checks the analysis, generates a Word report and waits for approval before sending it.",
+    link: "Code",
   },
 ] as const;
+
+export const learning = ["AI agent frameworks", "CI/CD pipelines", "Agile and Scrum"];
 
 export const experience = [
   {

@@ -1,4 +1,5 @@
 ---
+import Mark from "./Mark.astro";
 import { contact, profile } from "../data/portfolio";
 
 // Simple Icons (CC0)
@@ -7,22 +8,71 @@ const logos: Record<string, string> = {
   GitHub: "M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12",
 };
 ---
-<header id="about" class="intro">
+<header class="profile">
+  <div class="portrait">
+    <img src={profile.photo.src} alt={profile.photo.alt} width="200" height="200" />
+    <svg viewBox="0 0 42 42" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="#ffcd56">
+      <path d="M18 3q0 13 12 14-11 1-12 15-2-13-14-15Q16 16 18 3Z" />
+      <path d="M32 23q1 7 7 8-6 1-7 8-1-7-7-8 6-1 7-8Z" fill="#8ab4ff" />
+    </svg>
+  </div>
   <div class="intro-copy">
     <h1>{profile.name.replace("Chong Hao", "Chong\u00a0Hao")}<span aria-hidden="true">.</span></h1>
     <p>{profile.intro}</p>
-    <p class="school">AI &amp; Analytics at Singapore Polytechnic</p>
     <nav class="contact" aria-label="Contact and profiles">
       {contact.filter(link => link.enabled && link.label !== "Devpost").map(({ label, href }) => (
-        <a href={href} {...(!href.startsWith("mailto:") && {target: "_blank", rel: "noopener noreferrer"})}>
+        <a href={href} title={href.startsWith("mailto:") ? "Email" : label} {...(!href.startsWith("mailto:") && {target: "_blank", rel: "noopener noreferrer"})}>
           {logos[label] ? <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={logos[label]} /></svg>
             : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>}
-          {href.startsWith("mailto:") ? "Email" : label}
+          <span class="sr-only">{href.startsWith("mailto:") ? "Email" : label}</span>
         </a>
       ))}
     </nav>
   </div>
   <div class="skyline">
     <img src="/marina-bay.svg" width="344" height="210" fetchpriority="high" alt="Singapore’s Marina Bay skyline" />
+    <div class="place"><Mark name="sun" />Singapore <time></time></div>
   </div>
 </header>
+
+<script>
+  const clock = document.querySelector(".place time")!;
+  const localTime = new Intl.DateTimeFormat("en-SG", { timeZone: "Asia/Singapore", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  function tick() { clock.textContent = localTime.format(new Date()); }
+  tick();
+  setInterval(tick, 15000);
+</script>
+
+<style>
+  .profile { position: sticky; top: var(--inset); }
+  .portrait { position: relative; width: clamp(74px, 10vw, 100px); margin-bottom: 21px; }
+  .portrait img { border-radius: 25%; border: 2px solid var(--ink); box-shadow: 3px 4px #ffd46e; }
+  .portrait svg { width: 36px; position: absolute; right: -22px; top: -9px; transform: rotate(11deg); }
+  h1 { font-size: clamp(1.55rem, 3.58vw, 2.43rem); line-height: 1.08; }
+  p { margin-top: 9px; font-size: clamp(.92rem, 1.65vw, 1.07rem); line-height: 1.4; max-width: 23ch; font-weight: 490; }
+  .contact { display: flex; gap: 9px; margin-top: 17px; }
+  .contact a { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; background: #edf2fa; }
+  .contact a:hover { background: var(--blue); color: white; }
+  .contact svg { width: 19px; height: 19px; }
+  .skyline { max-width: 270px; margin: clamp(26px, 5vh, 48px) auto 0; }
+  .skyline img { width: 100%; }
+  .place { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 7px; color: var(--muted); font-size: .82rem; font-weight: 500; }
+  .place :global(svg) { width: 16px; color: #c07a0a; }
+  time { font-variant-numeric: tabular-nums; }
+  @media (max-height: 610px) {
+    .skyline { display: none; }
+  }
+  @media (max-height: 390px) {
+    .profile { position: static; }
+  }
+  @media (max-width: 680px) {
+    .profile { position: static; display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 20px; border-bottom: 1px solid var(--rule); padding-bottom: 17px; }
+    .portrait { width: clamp(58px, 17vw, 84px); margin: 3px 0 0; }
+    .portrait svg { width: 24px; right: -13px; }
+    h1 { font-size: clamp(1.52rem, 7.2vw, 2.05rem); }
+    p { font-size: .91rem; margin-top: 6px; max-width: 28ch; }
+    .contact { margin: 6px 0 0 -7px; gap: 2px; }
+    .contact a { background: transparent; width: 36px; height: 34px; }
+    .skyline { display: none; }
+  }
+</style>

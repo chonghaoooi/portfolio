@@ -1,0 +1,166 @@
+---
+import "../../styles/site.css";
+import Mark from "../../components/Mark.astro";
+import Links from "../../components/Links.astro";
+import { profile, roomGallery, roomRepository, roomDemo } from "../../data/portfolio";
+
+const title = "Room Hunters · JustBuildLah winner | " + profile.name;
+const description = "How Shaun Phing and I won the Prompt Builders track at JustBuildLah 2026 with a multiplayer camera game powered by Gemini.";
+const source = roomRepository + "/blob/main/";
+const references = [
+  { label: "Official result", href: roomGallery, enabled: true },
+  { label: "Demo video", href: roomDemo, enabled: true },
+  { label: "Source code", href: roomRepository, enabled: true },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={Astro.url} />
+    <link rel="icon" href="/icon.svg" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content={Astro.url} />
+    <meta property="og:image" content={new URL("/room-hunters.webp", Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <div class="page">
+      <nav aria-label="Portfolio">
+        <a href="/">← {profile.name}</a>
+        <span class="context">Project write-up</span>
+      </nav>
+      <main>
+        <article>
+          <header>
+            <a class="distinction" href={roomGallery} target="_blank" rel="noopener noreferrer">
+              <Mark name="trophy" /> JustBuildLah 2026 · Prompt Builders winner ↗
+            </a>
+            <h1>Room Hunters</h1>
+            <p class="byline">By {profile.name} · <time datetime="2026-12-05">5 December 2026</time> · Google Singapore</p>
+            <p class="lede">“Find something that tells time.” A phone earns 10 points, a wall clock 25 and an hourglass 50. Do you take the easy points or keep looking?</p>
+            <p>Shaun Phing and I built a multiplayer scavenger hunt around that decision. We won JustBuildLah’s Prompt Builders track, which had 110 entries. The organisers listed our submission as <a href={roomGallery}>ROOM HUNTERS, project 148</a>.</p>
+            <Links links={references} subject="Room Hunters" />
+          </header>
+          <figure>
+            <a href={roomDemo} target="_blank" rel="noopener noreferrer">
+              <img width="960" height="540" src="/room-hunters.webp" alt="Room Hunters live camera round, with a clue asking the player to find a recycling bin." />
+            </a>
+            <figcaption>A live round from <a href={roomGallery}>our JustBuildLah submission</a>. <a href={roomDemo}>Watch the demo ↗</a></figcaption>
+          </figure>
+
+          <section>
+            <h2>How a room becomes a game</h2>
+            <p>The host scans the room with a phone. Gemini uses visible objects to generate clues, and friends join the same race by QR code. Each player points a camera at a possible match and confirms their find.</p>
+            <p>I worked on two details that affect whether a round feels fair. A highlight needs to line up with the object on screen, and the server needs to count each find exactly once.</p>
+          </section>
+          <section>
+            <h2>Keeping the highlight on the object</h2>
+            <p>The camera frame and the phone screen often have different proportions. Filling the screen crops part of the frame, so multiplying a detection’s coordinates by the screen width and height puts the box in the wrong place.</p>
+            <p>I used the same scale and crop offsets as the video preview. For example, a 640 × 480 frame filling a 360 × 640 screen renders about 853 pixels wide. Roughly 247 pixels disappear on each side. The overlay has to account for that crop.</p>
+            <a href={source + "src/components/LiveArMode.tsx"}>View the coordinate mapping ↗</a>
+          </section>
+          <section>
+            <h2>Counting the same find only once</h2>
+            <p>A player can tap twice or retry a request when the network stalls. The Express server tracks confirmed matches for each player. It returns the same result for a repeated request and rejects a second detection of an object the player already found.</p>
+            <p>My multiplayer test sends a clock, retries the submission, then adds a phone. Try the same sequence below. The second tap should leave the score unchanged.</p>
+            <div class="example">
+              <div class="score">
+                <strong>Two finds in one round</strong>
+                <output aria-live="polite">0 points</output>
+              </div>
+              <div class="actions">
+                <button type="button" data-find="clock">Submit clock</button>
+                <button type="button" data-find="phone">Submit phone</button>
+                <button type="button" id="reset">Reset</button>
+              </div>
+              <p role="status">Choose a find to start. You can submit it again to simulate a retry.</p>
+            </div>
+            <p>In the test, the first clock adds 25 points. Its retry adds zero. The phone adds 10, completing the round with 35 points.</p>
+            <div class="references">
+              <a href={source + "tests/multiplayer.test.ts"}>Multiplayer test ↗</a>
+              <a href={source + "server/multiplayer.ts"}>Scoring logic ↗</a>
+              <a href={source + "tests/gameLogic.test.ts"}>Camera and scoring tests ↗</a>
+            </div>
+          </section>
+        </article>
+      </main>
+      <footer><a href="/">← Back to projects</a><a href={roomGallery}>Official gallery ↗</a></footer>
+    </div>
+    <script>
+      const points = { clock: 25, phone: 10 };
+      const confirmed = new Set<string>();
+      const score = document.querySelector("output")!;
+      const message = document.querySelector<HTMLElement>(".example [role=status]")!;
+      let total = 0;
+      for (const button of document.querySelectorAll<HTMLButtonElement>("[data-find]")) {
+        const item = button.dataset.find as keyof typeof points;
+        button.addEventListener("click", () => {
+          if (confirmed.has(item)) {
+            message.textContent = `The ${item} already counted. Retrying adds 0 points.`;
+            return;
+          }
+          confirmed.add(item);
+          total += points[item];
+          score.value = total + " points";
+          button.textContent = "Retry " + item;
+          message.textContent = `The ${item} adds ${points[item]} points. ` +
+            (confirmed.size === 2 ? "Both finds counted. Round complete." : "Try submitting it again.");
+        });
+      }
+      document.getElementById("reset")!.addEventListener("click", () => {
+        confirmed.clear();
+        total = 0;
+        score.value = "0 points";
+        message.textContent = "Choose a find to start. You can submit it again to simulate a retry.";
+        for (const button of document.querySelectorAll<HTMLButtonElement>("[data-find]")) {
+          button.textContent = "Submit " + button.dataset.find;
+        }
+      });
+    </script>
+    <noscript><style>.example { display: none; }</style></noscript>
+  </body>
+</html>
+
+<style>
+  nav, .score, .actions, .references { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+  nav, .score { justify-content: space-between; }
+  nav { padding: 24px 2px; font-weight: 700; }
+  article { padding: clamp(22px, 5vw, 54px); }
+  article h1 { width: auto; min-height: auto; padding: 0; margin: 17px 0 7px; font-size: clamp(2.15rem, 8vw, 3.8rem); }
+  h2 { font-size: clamp(1.4rem, 4vw, 1.77rem); }
+  .byline, figcaption { color: var(--muted); font-size: .89rem; }
+  p { line-height: 1.7; }
+  .lede { font-size: 1.22rem; font-weight: 550; color: var(--ink); margin: 22px 0 10px; line-height: 1.5; }
+  header :global(.links) { margin-top: 10px; }
+  figure { margin: 24px 0 0; }
+  figure img { border-radius: 12px; }
+  figcaption { margin-top: 9px; }
+  section { margin-top: 32px; }
+  section > * + * { margin-top: 13px; }
+  section a, p a, figcaption a { display: inline-block; color: var(--blue); font-weight: 650; }
+  a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .references { gap: 8px 18px; font-size: .93rem; }
+  .example { padding: 20px; border-radius: 12px; background: #f2f6ff; border: 1px solid #c8daf9; }
+  output { font: 500 1.1rem var(--mono); color: var(--blue); }
+  .actions { margin: 19px 0 12px; }
+  button { background: white; color: var(--ink); border: 1px solid #c0c9dd; padding: 9px 13px; border-radius: 8px; font-size: .91rem; font-weight: 650; }
+  [data-find] { min-width: 132px; color: white; background: var(--blue); border-color: var(--blue); }
+  [data-find]:hover { background: #193eab; color: white; }
+  .example p { font-size: .91rem; }
+  @media (max-width: 540px) {
+    article { padding: 19px 16px 26px; }
+    .distinction { font-size: .76rem; }
+    .lede { font-size: 1.1rem; }
+    .example { padding: 14px; }
+    .actions button { flex: 1 1 100%; }
+    nav, .references { font-size: .88rem; }
+    nav span { font-size: .72rem; }
+  }
+</style>

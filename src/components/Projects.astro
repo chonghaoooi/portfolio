@@ -34,15 +34,16 @@ import Showcase from "./Showcase.astro";
         <span class="row-copy">
           <strong>{project.title}</strong>
           <span>{project.summary}</span>
+          {project.stack.length > 0 && <span class="tools">{project.stack.slice(0, 3).join(" · ")}</span>}
         </span>
         <span class="tag">{project.category}</span>
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m4 7 6 6 6-6" /></svg>
       </summary>
       <div class="project-detail">
-        <p class="context">{[project.context, project.date].filter(Boolean).join(" · ")}</p>
+        <p class="context">{[project.context, project.result, project.date].filter(Boolean).join(" · ")}</p>
         {project.image && <img {...project.image} loading="lazy" />}
         {project.points.map(point => <p>{point}</p>)}
-        {project.stack.length > 0 && <ul class="stack">{project.stack.map(tool => <li>{tool}</li>)}</ul>}
+        {project.stack.length > 3 && <ul class="stack" aria-label="Additional tools">{project.stack.slice(3).map(tool => <li>{tool}</li>)}</ul>}
         <Links links={project.links} subject={project.title} />
       </div>
     </details>
@@ -54,7 +55,7 @@ import Showcase from "./Showcase.astro";
     row,
     text: row.textContent.toLowerCase(),
   }));
-  const select = document.querySelector("select")!;
+  const select = document.querySelector<HTMLSelectElement>(".filters select")!;
   const search = document.querySelector<HTMLInputElement>(".search input")!;
   const empty = document.querySelector<HTMLElement>(".empty")!;
   const count = document.querySelector<HTMLElement>("#project-list .count")!;

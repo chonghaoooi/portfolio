@@ -1,24 +1,29 @@
 ---
 import { projects } from "../data/portfolio";
 import Links from "./Links.astro";
-import Pixel from "./Pixel.astro";
+import Mark from "./Mark.astro";
 
 const picks = projects.flatMap(project => {
   if (!project.highlight) return [];
   const links = project.links.filter(link => link.enabled).slice(0, 2);
   if (!links.length) return [];
-  return [{ ...project.highlight, title: project.title, links }];
+  return [{ ...project.highlight, title: project.title, context: project.context, result: project.result, links }];
 });
 ---
 <section class="showcase" aria-label="Featured projects" aria-roledescription="carousel">
   <div class="slides" aria-live="polite" aria-atomic="true">
-    {picks.map(({ title, cover, text, links }, i) => (
+    {picks.map(({ title, cover, text, links, context, result, article }, i) => (
       <article class="spotlight" hidden={i !== 0} aria-label={`${i + 1} of ${picks.length}`}>
-        <a class:list={["artwork", cover]} href={links[0].href} target="_blank" rel="noopener noreferrer" aria-label={`${links[0].label} for ${title}`}>
-          <img src={`/${cover}.webp`} alt="" width="640" height="360" loading={i === 0 ? "eager" : "lazy"}/>
+        <a class:list={["artwork", cover]} href={article ?? links[0].href} {...(!article && { target: "_blank", rel: "noopener noreferrer" })} aria-label={`${links[0].label} for ${title}`}>
+          {cover === "room-hunters" ? (
+            <img src="/room-screen.webp" alt="Live camera round from the Room Hunters demo" width="302" height="540" />
+          ) : (
+            <img src={`/${cover}.webp`} alt="" width="640" height="360" loading={i === 0 ? "eager" : "lazy"} />
+          )}
         </a>
         <div class="pitch">
           <h2>{title}</h2>
+          {result && <span class="distinction"><Mark name="trophy" />{context} · {result}</span>}
           <p>{text}</p>
           <Links links={links} subject={title} />
         </div>
@@ -26,7 +31,7 @@ const picks = projects.flatMap(project => {
     ))}
   </div>
   <div class="showcase-head">
-    <span class="eyebrow"><Pixel name="star" />Featured</span>
+    <span class="eyebrow"><Mark name="star" />Featured</span>
     <div class="slide-controls">
       <button type="button" aria-label="Previous featured project" data-step="-1">
         <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg>

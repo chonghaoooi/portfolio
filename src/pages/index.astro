@@ -1,7 +1,7 @@
 ---
 import "../styles/site.css";
 import Intro from "../components/Intro.astro";
-import Pixel from "../components/Pixel.astro";
+import Mark from "../components/Mark.astro";
 import Projects from "../components/Projects.astro";
 import About from "../components/About.astro";
 import Links from "../components/Links.astro";
@@ -12,7 +12,7 @@ const sections = [
   { id: "hackathons", name: "Hackathons", icon: "trophy" },
   { id: "about", name: "About", icon: "face" },
 ] as const;
-const title = profile.name + " | Full-stack, AI and games";
+const title = profile.name + " | Full-stack engineering and applied AI";
 const devpost = contact.find(link => link.label === "Devpost" && link.enabled);
 ---
 <!doctype html>
@@ -22,7 +22,7 @@ const devpost = contact.find(link => link.label === "Devpost" && link.enabled);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#f9f9f4" />
-    <link rel="icon" href="/icon.png" />
+    <link rel="icon" href="/icon.svg" />
     <link rel="canonical" href={Astro.site} />
     <title>{title}</title>
     <meta name="description" content={profile.description} />
@@ -46,11 +46,11 @@ const devpost = contact.find(link => link.label === "Devpost" && link.enabled);
           <nav aria-label="Portfolio sections">
             {sections.map(({ id, name, icon }) => (
               <a href={`#${id}`} aria-current={id === "projects" ? "page" : undefined}>
-                <Pixel name={icon} />{name}
+                <Mark name={icon} />{name}
               </a>
             ))}
           </nav>
-          <span class="place"><Pixel name="sun" />Singapore <time></time></span>
+          <span class="place"><Mark name="sun" />Singapore <time></time></span>
         </div>
         <section id="projects" class="panel" aria-label="Projects">
           <Projects />
@@ -62,7 +62,10 @@ const devpost = contact.find(link => link.label === "Devpost" && link.enabled);
           </div>
           {hackathons.map(event => (
             <article>
-              <span class="context">{event.date}</span>
+              <div class="event-meta">
+                <span class="context">{event.date}</span>
+                {event.result && <span class="distinction"><Mark name="trophy" />{event.result}</span>}
+              </div>
               <div>
                 <h3>{event.title}</h3>
                 <p>{event.summary}</p>

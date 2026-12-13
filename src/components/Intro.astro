@@ -9,10 +9,7 @@ const logos: Record<string, string> = {
 ---
 <header class="intro">
   <div class="intro-copy">
-    <h1>{profile.name.replace("Chong Hao", "Chong\u00a0Hao")}<svg viewBox="0 0 34 34" width="34" height="34" aria-hidden="true">
-      <path fill="#ff9134" d="M12 1h4v7h6v4h-6v7h-4v-7H5V8h7z"/><path fill="#ffcc38" d="M12 7h4v6h-4z"/>
-      <path fill="#4285f2" d="M26 16h3v4h4v3h-4v4h-3v-4h-4v-3h4z"/>
-    </svg></h1>
+    <h1>{profile.name.replace("Chong Hao", "Chong\u00a0Hao")}<span aria-hidden="true">.</span></h1>
     <p>{profile.intro}</p>
     <nav class="contact" aria-label="Contact and profiles">
       {contact.filter(link => link.enabled && link.label !== "Devpost").map(({ label, href }) => (
@@ -24,7 +21,7 @@ const logos: Record<string, string> = {
       ))}
     </nav>
   </div>
-  <div class="desk">
-    <img src="/desk.png" width="212" height="136" fetchpriority="high" alt="Pixel portrait of Chong Hao coding at his desk in Singapore" />
+  <div class="skyline">
+    <img src="/marina-bay.svg" width="344" height="210" fetchpriority="high" alt="Singapore’s Marina Bay skyline" />
   </div>
 </header>

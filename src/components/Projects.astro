@@ -1,5 +1,5 @@
 ---
-import { projects, projectCategories } from "../data/portfolio";
+import { projects, projectCategories, projectTypes } from "../data/portfolio";
 import Pixel from "./Pixel.astro";
 import Links from "./Links.astro";
 import Showcase from "./Showcase.astro";
@@ -14,9 +14,14 @@ import Showcase from "./Showcase.astro";
         <input type="search" placeholder="Search projects" aria-label="Search projects and technologies" />
       </label>
       <label class="filter">
-        <select aria-label="Project category">
+        <select aria-label="Filter by project type or technical area">
           <option value="">All categories</option>
-          {projectCategories.map(category => <option>{category}</option>)}
+          <optgroup label="Project type">
+            {projectTypes.map(type => <option>{type}</option>)}
+          </optgroup>
+          <optgroup label="Technical area">
+            {projectCategories.map(category => <option>{category}</option>)}
+          </optgroup>
         </select>
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg>
       </label>
@@ -28,18 +33,18 @@ import Showcase from "./Showcase.astro";
     <button type="button">Clear filters</button>
   </div>
   {projects.map(project => (
-    <details class="project" data-category={project.category}>
+    <details class="project" data-category={project.category} data-type={project.type}>
       <summary>
         <Pixel name={project.icon} />
         <span class="row-copy">
           <strong>{project.title}</strong>
+          <small class="tag">{project.type}</small>
           <span>{project.summary}</span>
         </span>
-        <span class="tag">{project.category}</span>
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m4 7 6 6 6-6" /></svg>
       </summary>
       <div class="project-detail">
-        <p class="context">{[project.context, project.date].filter(Boolean).join(" · ")}</p>
+        <p class="context">{[project.category, project.context, project.date].filter(Boolean).join(" · ")}</p>
         {project.result && <p class="project-result">{project.result}</p>}
         {project.image && <img {...project.image} loading="lazy" />}
         {project.points.length > 0 && <ul class="points">{project.points.map(point => <li>{point}</li>)}</ul>}
@@ -69,9 +74,8 @@ import Showcase from "./Showcase.astro";
     const filtering = !!(term || select.value);
     let shown = 0;
     for (const [index, { row, text }] of rows.entries()) {
-      row.hidden = filtering
-        ? (!!select.value && row.dataset.category !== select.value) || !text.includes(term)
-        : !expanded && index >= initialCount;
+      const matches = !select.value || row.dataset.type === select.value || row.dataset.category === select.value;
+      row.hidden = filtering ? !matches || !text.includes(term) : !expanded && index >= initialCount;
       if (!row.hidden) shown++;
     }
     count.textContent = String(filtering ? shown : rows.length);

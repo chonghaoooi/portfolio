@@ -20,6 +20,7 @@ The build writes to `out/`. Cloudflare Pages watches `main` and runs `npm run bu
 ## Content and artwork
 
 - Edit `src/data/portfolio.ts` for contact links, projects, events and the About section. A link with `enabled: false` is hidden.
+- Each project's `type` describes its origin. Use Hackathon or Coursework for event and school submissions, including group work. Use Team project for other collaborations and Personal for individual work. The separate `category` describes the technical area.
 - A project with a `highlight` uses its first two enabled links and the corresponding WebP cover in `public/`. Put the main action first.
 - The Marina Bay illustration, Room Hunters backdrop and navigation icons are original SVGs. The project index shows six entries by default. Search and category filters cover the full list.
 - The [JustBuildLah gallery](https://justbuildlah-gallery.vercel.app/#p148) lists 110 Prompt Builders submissions and marks Room Hunters as the winner. The phone screenshot comes from that entry. The [case study](src/pages/projects/room-hunters.astro) illustrates camera cropping and the retry behaviour in the team’s [multiplayer test](https://github.com/chonghaoooi/ROOM_HUNTERS/blob/main/tests/multiplayer.test.ts).

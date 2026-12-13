@@ -8,6 +8,7 @@ export type Link = {
 };
 
 export const projectCategories = ["Full stack", "AI", "Games", "Data", "Security", "Tools"] as const;
+export const projectTypes = ["Hackathon", "Team project", "Coursework", "Personal"] as const;
 
 // The order here matches the 20px tiles in public/sprites.png.
 export const tiles = [
@@ -18,6 +19,7 @@ export const tiles = [
 
 export type Project = {
   title: string;
+  type: (typeof projectTypes)[number];
   icon: typeof tiles[number];
   highlight?: { cover: string; text: string; article?: string };
   category: (typeof projectCategories)[number];
@@ -85,6 +87,7 @@ export const roomDemo = "https://www.youtube.com/shorts/PHAXNBpxS7M";
 export const projects: Project[] = [
   {
     title: "Room Hunters",
+    type: "Hackathon",
     icon: "pad",
     category: "Games",
     context: roomContext,
@@ -113,6 +116,7 @@ export const projects: Project[] = [
   },
   {
     title: "MemWorker",
+    type: "Hackathon",
     highlight: {
       cover: "memworker",
       text: "A voice assistant for youth workers. My parser turns spoken requests into reminders.",
@@ -138,13 +142,14 @@ export const projects: Project[] = [
   },
   {
     title: "AgniBot",
+    type: "Team project",
     highlight: {
       cover: "agnibot",
-      text: "I moved memory search into SQL so the assistant can recall facts beyond its last 200.",
+      text: "Three friends and I are building AgniBot as a long-term project. I built the AI assistant’s SQL memory search and turn-by-turn debugger.",
     },
     icon: "bot",
     category: "AI",
-    context: "Personal project with three friends",
+    context: "Long-term team project with three friends",
     date: "Oct 2026 to present",
     summary: "SQL memory search and a turn-by-turn AI debugger",
     points: [
@@ -163,6 +168,7 @@ export const projects: Project[] = [
   },
   {
     title: "EventNest",
+    type: "Coursework",
     icon: "tickets",
     category: "Full stack",
     context: "Team school project",
@@ -191,6 +197,7 @@ export const projects: Project[] = [
   },
   {
     title: "Fault detection & property pricing",
+    type: "Coursework",
     icon: "graph",
     category: "Data",
     context: "AI & ML coursework",
@@ -205,9 +212,10 @@ export const projects: Project[] = [
   },
   {
     title: "AI reporting & email automation",
+    type: "Coursework",
     icon: "letter",
     category: "AI",
-    context: "Three-person team project",
+    context: "Programming for Data Analytics, team of three",
     date: "Jul 2026 to Aug 2026",
     summary: "A 14-step workflow with human approval for AI reports",
     points: [
@@ -222,6 +230,7 @@ export const projects: Project[] = [
   },
   {
     title: "Detective Noir",
+    type: "Coursework",
     icon: "noir",
     category: "Full stack",
     context: "Academic project, Back-End Development",
@@ -245,6 +254,7 @@ export const projects: Project[] = [
   },
   {
     title: "kaki",
+    type: "Hackathon",
     highlight: {
       cover: "kaki",
       text: "A campus app for finding mentors and planning activities. I built the demo and tested touch gestures.",
@@ -268,6 +278,7 @@ export const projects: Project[] = [
   },
   {
     title: "RoadRunners",
+    type: "Hackathon",
     icon: "map",
     category: "AI",
     context: "TheFirst Spark 2026: Youth Symposium",
@@ -284,6 +295,7 @@ export const projects: Project[] = [
   },
   {
     title: "CCAbot",
+    type: "Personal",
     icon: "bot",
     category: "AI",
     context: "Personal project",
@@ -299,6 +311,7 @@ export const projects: Project[] = [
   },
   {
     title: "Restaurant Ordering System",
+    type: "Coursework",
     icon: "food",
     category: "Full stack",
     context: "Individual school project",
@@ -313,6 +326,7 @@ export const projects: Project[] = [
   },
   {
     title: "LinkedIn Job Postings Salary Analysis",
+    type: "Coursework",
     icon: "chart",
     category: "Data",
     context: "Academic project, Programming for Data Analytics",
@@ -327,6 +341,7 @@ export const projects: Project[] = [
   },
   {
     title: "AgniReview",
+    type: "Team project",
     icon: "terminal",
     category: "AI",
     context: "AgniAnt team project, in progress",
@@ -339,6 +354,7 @@ export const projects: Project[] = [
   },
   {
     title: "SnapSell Security Review",
+    type: "Coursework",
     icon: "lock",
     category: "Security",
     context: "Secure Coding coursework, pair project",
@@ -352,6 +368,7 @@ export const projects: Project[] = [
   },
   {
     title: "ReDDone",
+    type: "Team project",
     icon: "terminal",
     category: "AI",
     context: "Team project, GitHub contributor",
@@ -367,6 +384,7 @@ export const projects: Project[] = [
   },
   {
     title: "Lumina",
+    type: "Hackathon",
     icon: "bug",
     category: "AI",
     context: "Ralphthon @SG",
@@ -380,6 +398,7 @@ export const projects: Project[] = [
   },
   {
     title: "TrustLadder",
+    type: "Hackathon",
     icon: "bank",
     category: "AI",
     context: "OCBC Ignite Challenge 2026",
@@ -397,6 +416,7 @@ export const projects: Project[] = [
   },
   {
     title: "+1lean Wellness Tracker",
+    type: "Personal",
     icon: "heart",
     category: "Full stack",
     context: "Personal project",
@@ -412,6 +432,7 @@ export const projects: Project[] = [
   },
   {
     title: "Local Form Autofill",
+    type: "Personal",
     icon: "pencil",
     category: "Tools",
     context: "Browser extension",
@@ -424,6 +445,7 @@ export const projects: Project[] = [
   },
   {
     title: "Cashbux Market Sim",
+    type: "Hackathon",
     icon: "chart",
     category: "Full stack",
     context: ".exploreSWE team project",
@@ -441,6 +463,7 @@ export const projects: Project[] = [
   },
   {
     title: "Personal AI Gateway",
+    type: "Personal",
     icon: "terminal",
     category: "AI",
     context: "Personal infrastructure",
@@ -454,6 +477,7 @@ export const projects: Project[] = [
   },
   {
     title: "Picture in Picture",
+    type: "Personal",
     icon: "windows",
     category: "Tools",
     context: "Desktop utilities",
@@ -464,6 +488,7 @@ export const projects: Project[] = [
   },
   {
     title: "Refactored",
+    type: "Hackathon",
     icon: "leaf",
     category: "Data",
     context: "BuildingBloCS March Conference",

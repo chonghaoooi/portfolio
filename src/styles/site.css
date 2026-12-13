@@ -178,13 +178,12 @@ main {
   border-radius: 22%;
   box-shadow: 0 5px 0 #20244024, 0 9px 20px #1a204c15;
 }
-.showcase-head, .slide-controls, .eyebrow { display: flex; align-items: center; }
-.showcase-head {
+.slide-controls, .eyebrow { display: flex; align-items: center; }
+.showcase .eyebrow {
   position: absolute;
   top: 0;
   left: calc(var(--art-width) + var(--gap));
-  right: 0;
-  justify-content: space-between;
+  height: 32px;
 }
 .eyebrow {
   gap: 7px;
@@ -194,7 +193,7 @@ main {
   color: var(--blue);
 }
 .eyebrow .mark { color: #9b590d; }
-.slide-controls { gap: 6px; }
+.slide-controls { position: absolute; top: 0; right: 0; gap: 6px; }
 .slide-controls button {
   display: grid;
   place-items: center;
@@ -295,19 +294,25 @@ input::placeholder { color: var(--muted); }
 }
 .project summary::-webkit-details-marker { display: none; }
 .project summary .pixel { font-size: 32px; }
-.row-copy { display: grid; gap: 4px; line-height: 1.35; flex: 1; }
+.row-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 108px;
+  gap: 4px 16px;
+  line-height: 1.35;
+  flex: 1;
+  min-width: 0;
+}
 .row-copy strong { font: 720 1.16rem/1.2 var(--title); letter-spacing: -.02em; }
 .row-copy span { color: var(--muted); font-size: .9rem; }
 .project summary svg { color: var(--muted); }
 .project summary:hover strong, .project[open] strong { color: var(--blue); }
 .project[open] summary svg { transform: rotate(180deg); }
-.tag { width: 87px; font-size: .81rem; font-weight: 550; color: var(--muted); }
+.tag { grid-column: 2; grid-row: 1 / 3; align-self: center; font-size: .81rem; font-weight: 550; color: var(--body); }
 .tag::before { content: ""; display: inline-block; margin: 0 8px 1px 0; width: 8px; height: 8px; border-radius: 50%; background: var(--accent, #7d8da9); }
-[data-category="Full stack"] { --accent: #5482ef; }
-[data-category="AI"] { --accent: #ad7adb; }
-[data-category="Games"] { --accent: #ef935f; }
-[data-category="Data"] { --accent: #2eae90; }
-[data-category="Security"] { --accent: #e15e8a; }
+[data-type="Hackathon"] { --accent: #e9972c; }
+[data-type="Team project"] { --accent: #5482ef; }
+[data-type="Coursework"] { --accent: #a073cf; }
+[data-type="Personal"] { --accent: #2eae90; }
 .project-detail { padding: 0 36px 22px 50px; font-size: .94rem; }
 .project-result { font-weight: 750; color: #744409; }
 .points { margin: 0; padding-left: 1.15em; color: var(--body); }
@@ -361,7 +366,7 @@ footer { display: flex; justify-content: space-between; padding: 28px 4px; color
   .contact { gap: 14px; }
   .contact a { font-size: .85rem; gap: 5px; }
   .showcase { padding-top: 45px; }
-  .showcase-head { left: 0; }
+  .showcase .eyebrow { left: 0; }
   .spotlight { grid-template-columns: 1fr; gap: 16px; }
   .artwork { aspect-ratio: 16/9; min-height: 0; }
   .pitch { padding-top: 0; }
@@ -372,7 +377,10 @@ footer { display: flex; justify-content: space-between; padding: 28px 4px; color
   .search { flex: 1; min-width: 0; }
   .search input { width: 100%; }
   .project summary { gap: 11px; }
-  .tag { display: none; }
+  .row-copy { display: flex; flex-wrap: wrap; column-gap: 11px; }
+  .row-copy span { flex-basis: 100%; }
+  .tag { font-size: .75rem; }
+  .tag::before { width: 6px; height: 6px; margin-right: 5px; }
   .project-detail { padding: 0 8px 19px 45px; }
 }
 @media (max-width: 570px) {
@@ -400,7 +408,6 @@ footer { display: flex; justify-content: space-between; padding: 28px 4px; color
   select { width: 151px; padding-left: 9px; padding-right: 20px; }
   input::placeholder { font-size: .86rem; }
   .project summary .pixel { font-size: 30px; }
-  .row-copy strong { font-size: 1rem; }
   .row-copy span { font-size: .87rem; }
   .row-copy strong { font-size: 1.08rem; }
   .project-detail { padding-left: 0; padding-right: 0; }

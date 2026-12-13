@@ -1,4 +1,5 @@
 // Portfolio content is backed by the résumé, public project records and contribution history.
+import { dell, edu2030, justBuildLah, ralphthon, type Album } from "./photos";
 
 export type Link = {
   label: string;
@@ -35,6 +36,7 @@ export type Project = {
 
 type Hackathon = {
   title: string;
+  album?: Album;
   project?: string;
   track?: string;
   date: string;
@@ -136,7 +138,7 @@ export const projects: Project[] = [
     links: [
       { label: "My code", href: "https://github.com/NachikethReddyY/MemWorker/commit/5047065e442b051af7b74fa41cdecae36649a2b8", enabled: true },
       { label: "Repository", href: "https://github.com/NachikethReddyY/MemWorker", enabled: true },
-      { label: "Finals recap", href: "https://www.linkedin.com/posts/chong-hao-ooi_dellinnovatedash-singaporepolytechnic-activity-7477126193058566144-77yX", enabled: true },
+      { label: "Finals recap", href: dell.href, enabled: true },
       { label: "Deployment PR", href: "https://github.com/NachikethReddyY/MemWorker/pull/17", enabled: true },
     ],
   },
@@ -393,7 +395,7 @@ export const projects: Project[] = [
     points: ["Our prototype turned free-text bug reports into GitHub issues and assigned them based on developer availability."],
     stack: [],
     links: [
-      { label: "Team recap", href: "https://www.linkedin.com/posts/cj-tee_today-i-and-friends-yeddula-nachiketh-reddy-activity-7461801348322234368-y_d7", enabled: true },
+      { label: "Team recap", href: ralphthon.href, enabled: true },
     ],
   },
   {
@@ -505,6 +507,7 @@ const linkedInProfile = contact[0].href;
 export const hackathons: Hackathon[] = [
   {
     title: roomEvent,
+    album: justBuildLah,
     project: "Room Hunters",
     track: roomTrack,
     date: "5 Dec 2026",
@@ -529,10 +532,11 @@ export const hackathons: Hackathon[] = [
   },
   {
     title: "Edu2030 Vibe Hackathon",
+    album: edu2030,
     date: "Sep 2026",
     summary: "Our team prototyped kaki to help students form study groups and find people with shared interests.",
     links: [
-      { label: "Team recap", href: "https://www.linkedin.com/posts/khantzay_edu2030-vibehackathon-hackathon-activity-7505463159449686017-B9sI", enabled: true },
+      { label: "Team recap", href: edu2030.href, enabled: true },
       { label: "Event", href: "https://luma.com/wevny7a8", enabled: true },
       { label: "MAJU policy event", href: "https://luma.com/1g4iwyst", enabled: true },
     ],
@@ -551,21 +555,23 @@ export const hackathons: Hackathon[] = [
   },
   {
     title: "Dell InnovateDash 2026",
+    album: dell,
     project: "MemWorker",
     date: "Jun 2026",
     result: "Finalist",
     summary: "I built a parser that turns spoken case notes into reminders for youth workers.",
     links: [
       { label: "My code", href: "https://github.com/NachikethReddyY/MemWorker/commit/5047065e442b051af7b74fa41cdecae36649a2b8", enabled: true },
-      { label: "Finals recap", href: "https://www.linkedin.com/posts/chong-hao-ooi_dellinnovatedash-singaporepolytechnic-activity-7477126193058566144-77yX", enabled: true },
+      { label: "Finals recap", href: dell.href, enabled: true },
     ],
   },
   {
     title: "Ralphthon @SG",
+    album: ralphthon,
     date: "May 2026",
     summary: "Our Lumina prototype turned free-text bug reports into GitHub issues and routed them according to developer workload.",
     links: [
-      { label: "Team recap", href: "https://www.linkedin.com/posts/cj-tee_today-i-and-friends-yeddula-nachiketh-reddy-activity-7461801348322234368-y_d7", enabled: true },
+      { label: "Team recap", href: ralphthon.href, enabled: true },
     ],
   },
   {

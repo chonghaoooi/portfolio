@@ -1,0 +1,154 @@
+---
+import "../styles/site.css";
+import { hackathons, profile } from "../data/portfolio";
+
+const albums = hackathons.flatMap(({ title, date, album }) => album ? [{ title, date, ...album }] : []);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Hackathon photos | {profile.name}</title>
+    <meta name="description" content="Building, presenting and celebrating with my teams at hackathons in Singapore." />
+    <link rel="canonical" href={Astro.url} />
+    <link rel="icon" href="/icon.svg" />
+  </head>
+  <body>
+    <div class="page">
+      <nav aria-label="Portfolio">
+        <a href="/">← {profile.name}</a>
+        <a href="/#about">About me</a>
+      </nav>
+      <main>
+        <header>
+          <div>
+            <p class="eyebrow">Singapore · 2026</p>
+            <h1>Hackathon photos<span>.</span></h1>
+          </div>
+          <svg viewBox="0 0 116 90" aria-hidden="true" fill="none" stroke="#202440" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <g transform="rotate(9 55 45)">
+              <rect x="16" y="14" width="16" height="11" rx="4" fill="#fc997c" />
+              <path d="M37 25 43 11Q44 8 48 8H65Q69 8 70 11L76 25" fill="#9ebfff" />
+              <rect x="8" y="22" width="90" height="58" rx="10" fill="#ffd16f" />
+              <path d="M8 39H98V68H8Z" fill="#fff4d9" />
+              <circle cx="53" cy="51" r="23" fill="white" />
+              <circle cx="53" cy="51" r="16" fill="#345bca" />
+              <path d="M44 50Q45 43 52 42" stroke="white" stroke-width="4" />
+              <rect x="79" y="28" width="11" height="5" rx="2" fill="white" />
+              <path d="M18 48v10m5-10v10" />
+            </g>
+            <path d="M92 3q1 11 11 12-10 1-11 12-1-11-11-12Q91 14 92 3Z" fill="#ffda74" />
+            <path d="M109 19v10m-5-5h10" stroke="#345bca" />
+          </svg>
+        </header>
+        {albums.map(({ id, title, date, images, caption, credit, href }) => (
+          <section id={id}>
+            <div class="heading">
+              <h2>{title}</h2>
+              <span class="context">{date}</span>
+            </div>
+            <div class="pair">
+              {images.map(image => (
+                <a href={image.src} data-event={title}>
+                  <img {...image} loading={id === albums[0].id ? "eager" : "lazy"} decoding="async" />
+                </a>
+              ))}
+            </div>
+            <p>{caption}</p>
+            <a class="credit" href={href} target="_blank" rel="noopener noreferrer">{credit} ↗</a>
+          </section>
+        ))}
+      </main>
+      <footer><a href="/#hackathons">← Hackathons</a><a href="#">Back to top ↑</a></footer>
+    </div>
+    <dialog aria-label="Photo viewer">
+      <div class="controls">
+        <strong aria-live="polite"></strong>
+        <button type="button" aria-label="Close photo" autofocus>×</button>
+      </div>
+      <img alt="" draggable="false" />
+      <div class="controls">
+        <button type="button" aria-label="Previous photo" data-move="-1">←</button>
+        <span class="context" aria-live="polite"></span>
+        <button type="button" aria-label="Next photo" data-move="1">→</button>
+      </div>
+    </dialog>
+    <script>
+      const viewer = document.querySelector("dialog")!;
+      const links = Array.from(document.querySelectorAll<HTMLAnchorElement>(".pair a"));
+      const photo = viewer.querySelector("img")!;
+      let current = 0;
+      function show(index: number) {
+        current = (index + links.length) % links.length;
+        const link = links[current];
+        photo.src = link.href;
+        photo.alt = link.querySelector("img")!.alt;
+        viewer.querySelector("strong")!.textContent = link.dataset.event!;
+        viewer.querySelector(".context")!.textContent = `${current + 1} / ${links.length}`;
+      }
+      links.forEach((link, index) => {
+        link.addEventListener("click", event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !viewer.showModal) return;
+          event.preventDefault();
+          show(index);
+          viewer.showModal();
+        });
+      });
+      viewer.querySelector("[autofocus]")!.addEventListener("click", () => viewer.close());
+      viewer.addEventListener("click", event => {
+        if (event.target === viewer) viewer.close();
+      });
+      for (const button of viewer.querySelectorAll<HTMLButtonElement>("[data-move]")) {
+        button.addEventListener("click", () => show(current + Number(button.dataset.move)));
+      }
+      viewer.addEventListener("keydown", event => {
+        if (event.key === "ArrowRight") show(current + 1);
+        if (event.key === "ArrowLeft") show(current - 1);
+      });
+      let startX = 0;
+      photo.addEventListener("pointerdown", event => { startX = event.clientX; });
+      photo.addEventListener("pointerup", event => {
+        const distance = startX - event.clientX;
+        if (Math.abs(distance) > 45) show(current + Math.sign(distance));
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  nav, header, .heading, .controls { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  nav { padding: 23px 3px; font-weight: 700; }
+  main { padding: var(--gutter); }
+  header { padding: 5px 0 22px; }
+  header svg { width: 15%; margin-right: 2%; }
+  header h1 { width: auto; min-height: 0; font-size: clamp(2rem, 6vw, 3.3rem); padding-top: 6px; }
+  section { border-top: 1px solid var(--rule); padding-top: 24px; }
+  section + section { margin-top: 28px; }
+  .heading { flex-wrap: wrap; margin-bottom: 14px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pair a { border-radius: 10px; cursor: zoom-in; }
+  .pair a:hover { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .pair img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+  section p { margin: 12px 0 3px; font-size: .95rem; }
+  .credit { font-size: .86rem; font-weight: 650; color: var(--blue); }
+  .credit:hover { text-decoration: underline; text-underline-offset: 3px; }
+  dialog { width: min(94vw, 1080px); color: var(--ink); padding: 0; border: 2px solid var(--ink); border-radius: 16px; }
+  dialog::backdrop { background: #101329cf; }
+  :global(html:has(dialog[open])) { overflow: hidden; }
+  dialog img { width: 100%; max-height: calc(90dvh - 118px); object-fit: contain; background: #15172d; touch-action: pan-y pinch-zoom; }
+  .controls { min-height: 56px; padding: 5px 12px; }
+  .controls strong { padding-left: 5px; line-height: 1.15; }
+  button { width: 42px; height: 42px; flex: none; font-size: 1.55rem; border-radius: 9px; line-height: 1; }
+  button:focus-visible { outline-offset: 0; }
+  button:hover { background: #edf2ff; }
+  @media (max-width: 570px) {
+    nav { padding-block: 18px; font-size: .92rem; }
+    header { padding-bottom: 18px; }
+    header svg { width: 24%; }
+    h2 { font-size: 1.29rem; }
+    .heading { align-items: start; flex-direction: column; gap: 5px; }
+    .pair { grid-template-columns: 1fr; gap: 9px; }
+  }
+</style>

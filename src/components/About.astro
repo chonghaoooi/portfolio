@@ -1,5 +1,7 @@
 ---
 import { about, education, skills, experience, profile, certifications, contact, results } from "../data/portfolio";
+import { edu2030, justBuildLah, ralphthon } from "../data/photos";
+import Mark from "./Mark.astro";
 ---
 <div class="about">
   <section>
@@ -9,6 +11,14 @@ import { about, education, skills, experience, profile, certifications, contact,
     <p class="languages">English and Mandarin</p>
     <p class="availability">{profile.availability} <a href={contact.find(link => link.enabled && link.href.startsWith("mailto:"))?.href}>Email me</a></p>
   </section>
+  <a class="prints" href="/photos/">
+    <span class="frames" aria-hidden="true">
+      {[ralphthon.images[0], edu2030.images[0], justBuildLah.images[1]].map(image => (
+        <img {...image} loading="lazy" decoding="async" />
+      ))}
+    </span>
+    <span class="see-photos"><Mark name="camera" />Team photos →</span>
+  </a>
   <section>
     <h2>Technical skills</h2>
     <dl class="skills">
@@ -65,6 +75,25 @@ import { about, education, skills, experience, profile, certifications, contact,
   .languages { color: var(--muted); margin-top: 7px; font-size: .9rem; }
   .availability { clear: both; padding: 11px 16px; margin-top: 20px; background: #f1f6ff; border-left: 3px solid #709afa; font-size: .93rem; }
   .availability a { white-space: nowrap; }
+  .prints { display: block; margin-block: 30px; }
+  .frames { display: flex; justify-content: center; padding: 6px 0; }
+  .frames img {
+    width: 34%;
+    aspect-ratio: 1.65;
+    object-fit: cover;
+    border: clamp(3px, .7vw, 6px) solid white;
+    border-radius: 5px;
+    box-shadow: 0 0 0 1px #dce0ee, 0 3px 7px #20244021;
+    transform: rotate(-3deg);
+  }
+  .frames img + img { margin-left: -2.5%; transform: rotate(2deg); }
+  .frames img:last-child { transform: rotate(-2deg); }
+  .see-photos { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 13px; color: var(--blue); font-size: .92rem; font-weight: 700; }
+  .prints:hover .see-photos { text-decoration: underline; text-underline-offset: 4px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .frames img { transition: translate 180ms ease-out; }
+    .frames img:hover { translate: 0 -5px; }
+  }
   .skills { margin: 0; display: grid; gap: 18px 32px; grid-template-columns: 1fr 1fr; }
   dt { font-weight: 700; margin-bottom: 4px; }
   dd { margin: 0; font-size: .92rem; color: var(--body); text-wrap: pretty; }

@@ -11,8 +11,14 @@ const events = hackathons.filter(event => !event.result);
   {devpost && <Links subject={profile.name} links={[devpost]} />}
 </div>
 <div class="results">
-  {results.map(({ title, track, date, result, project, summary, links }) => (
+  {results.map(({ title, track, date, result, project, summary, links, album }) => (
     <article>
+      {album && (
+        <a class="event-photo" href={`/photos/#${album.id}`} aria-label={`View photos from ${title}`}>
+          <img {...album.images[0]} loading="lazy" decoding="async" />
+          <span><Mark name="camera" /></span>
+        </a>
+      )}
       <span class="distinction"><Mark name="trophy" />{result}</span>
       <h3>{project}</h3>
       <p class="event">{[title, track].filter(Boolean).join(" · ")}</p>
@@ -31,15 +37,24 @@ const events = hackathons.filter(event => !event.result);
     </summary>
     <div>
       <p>{event.summary}</p>
-      <Links links={event.links} subject={event.title} />
+      <Links links={event.album
+        ? [{ label: "Photos", href: `/photos/#${event.album.id}`, enabled: true }, ...event.links]
+        : event.links} subject={event.title} />
     </div>
   </details>
 ))}
 
 <style>
-  .results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); margin-top: 20px; }
+  .results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--gutter); margin-top: 20px; }
   article { display: flex; flex-direction: column; align-items: start; }
-  article + article { border-left: 1px solid var(--rule); padding-left: var(--gutter); }
+  @media (min-width: 691px) {
+    article:first-child { padding-right: var(--gutter); }
+    article + article { box-shadow: -1px 0 var(--rule); padding-left: var(--gutter); }
+  }
+  .event-photo { position: relative; width: 100%; margin-bottom: 15px; border-radius: 10px; }
+  .event-photo img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: inherit; }
+  .event-photo span { position: absolute; bottom: 9px; right: 9px; padding: 6px; border-radius: 8px; background: #fffe; }
+  .event-photo:hover span { background: var(--blue); color: white; }
   h3 { margin: 14px 0 5px; font-size: 1.65rem; }
   .event { color: var(--ink); font-weight: 600; font-size: .93rem; }
   .summary { margin: 12px 0; font-size: .94rem; }
@@ -50,7 +65,7 @@ const events = hackathons.filter(event => !event.result);
   details p { margin-bottom: 5px; }
   @media (max-width: 690px) {
     .results { grid-template-columns: 1fr; }
-    article + article { padding: 18px 0 0; border: none; border-top: 1px solid var(--rule); }
+    article + article { padding-top: 18px; border-top: 1px solid var(--rule); }
     .archive { margin-top: 24px; }
     summary { grid-template-columns: 1fr auto; gap: 2px 8px; }
     summary::after { grid-column: 2; grid-row: 1 / 3; }

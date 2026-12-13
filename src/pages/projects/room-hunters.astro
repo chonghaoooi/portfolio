@@ -70,19 +70,19 @@ const references = [
 <style>
   nav { display: flex; justify-content: space-between; align-items: center; padding: 24px 2px; font-weight: 700; }
   article { padding: clamp(22px, 5vw, 54px); }
-  h1 { margin: 17px 0 12px; font-size: clamp(2.15rem, 8vw, 3.8rem); }
+  h1 { margin: 20px 0 16px; font-size: clamp(2.15rem, 8vw, 3.8rem); }
   .lede { font-size: clamp(1.1rem, 2.7vw, 1.35rem); line-height: 1.45; color: var(--ink); text-wrap: balance; }
-  article > p, section p { line-height: 1.65; margin-top: 14px; }
-  section { margin-block: 28px; }
+  article > p, section p { line-height: 1.7; margin-top: 18px; }
+  section { margin-block: clamp(30px, 5vw, 42px); }
   h2 { color: var(--blue); font-size: clamp(1.35rem, 4vw, 1.77rem); text-wrap: balance; }
   .demo { margin: 0; }
   .demo img { border-radius: 12px; }
-  figcaption { margin-top: 8px; }
+  figcaption { margin-top: 12px; }
   .placement {
     display: flex;
     gap: 13px;
     align-items: center;
-    margin-top: 22px;
+    margin-top: var(--block-space);
     padding: 15px 18px;
     border-radius: 10px;
     background: #fff5d6;
@@ -99,7 +99,6 @@ const references = [
     .placement :global(svg) { width: 20px; height: 20px; }
     .placement strong { font-size: .97rem; }
     .official { grid-column: 2; margin-left: 0; }
-    section { margin-block: 22px; }
     nav { font-size: .88rem; }
   }
 </style>

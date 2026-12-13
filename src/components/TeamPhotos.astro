@@ -20,7 +20,7 @@ const count = hackathons.reduce((total, event) => total + (event.album?.images.l
 <a class="album-link" href="/photos/"><Mark name="camera" />All {count} team photos</a>
 
 <style>
-  .prints { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-inline: 5px; }
+  .prints { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2.6cqi, 18px); padding-inline: 5px; }
   .prints a {
     display: block;
     background: white;
@@ -33,7 +33,7 @@ const count = hackathons.reduce((total, event) => total + (event.album?.images.l
   .prints a:nth-child(2) { transform: rotate(2.5deg); z-index: 1; }
   .prints a:last-child { transform: rotate(-2deg); }
   .prints img { width: 100%; aspect-ratio: 1.34; object-fit: cover; border-radius: 2px; }
-  .album-link { display: flex; align-items: center; justify-content: center; gap: 7px; width: fit-content; margin: 13px auto 0; padding-block: 6px; font-size: .87rem; color: var(--blue); font-weight: 680; }
+  .album-link { display: flex; align-items: center; justify-content: center; gap: 7px; width: fit-content; margin: 20px auto 0; padding-block: 6px; font-size: .87rem; color: var(--blue); font-weight: 680; }
   .album-link :global(svg) { width: 17px; height: 17px; }
   .album-link:hover { text-decoration: underline; text-underline-offset: 4px; }
   .prints a:is(:hover, :focus-visible) { z-index: 2; }

@@ -56,7 +56,7 @@ const count = certifications.reduce((total, group) => total + group.items.length
   function showExamples(show: boolean) {
     toggle.setAttribute("aria-expanded", String(show));
     toggle.querySelector("span")!.textContent = show ? "Hide examples" : "Show examples";
-    for (const example of examples) example.hidden = !show;
+    for (const example of examples) example.inert = !show;
   }
   showExamples(false);
   toggle.hidden = false;
@@ -69,7 +69,7 @@ const count = certifications.reduce((total, group) => total + group.items.length
   button { color: var(--blue); font-size: .86rem; font-weight: 680; gap: 5px; padding: 6px 0; }
   button:hover, .example a:hover { text-decoration: underline; text-underline-offset: 3px; }
   button[aria-expanded=true] svg { transform: rotate(180deg); }
-  dl { display: grid; grid-template-columns: 1fr 1fr; gap: 21px 30px; margin: 23px 0 25px; }
+  dl { display: grid; grid-template-columns: 1fr 1fr; gap: var(--block-space) 34px; margin: var(--block-space) 0; }
   .skill { position: relative; padding-left: 44px; }
   dt, .learning h3 { font: 730 .99rem/1.35 "DM Sans", sans-serif; letter-spacing: -.018em; }
   dt span {
@@ -89,7 +89,23 @@ const count = certifications.reduce((total, group) => total + group.items.length
   dt .model, dt .cloud { color: #7051b3; background: #f0eaff; }
   dd, .learning ul { margin: 4px 0 0; font-size: .91rem; color: var(--body); line-height: 1.5; }
   .tools span { white-space: nowrap; }
-  .example { margin-top: 11px; border-left: 2px solid #cfdefc; padding-left: 11px; font-size: .865rem; }
+  .example { margin-top: 13px; border-left: 2px solid #cfdefc; padding-left: 11px; font-size: .865rem; }
+  /* Skip the initial collapse while the toggle script loads. */
+  @media (scripting: enabled) {
+    .skills-heading:has(button[hidden]) + dl .example { display: none; }
+  }
+  .example[inert] { block-size: 0; margin-top: 0; visibility: hidden; opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (interpolate-size: allow-keywords) {
+      .example {
+        interpolate-size: allow-keywords;
+        overflow: clip;
+        overflow-clip-margin: 4px;
+        transition: block-size 240ms ease, margin-top 240ms ease, opacity 180ms ease, visibility 240ms;
+      }
+    }
+    button svg { transition: transform 200ms ease; }
+  }
   .example strong { color: var(--ink); }
   .example a { color: var(--blue); font-weight: 700; }
   .example p { margin-top: 3px; }
@@ -97,13 +113,13 @@ const count = certifications.reduce((total, group) => total + group.items.length
   .learning :global(svg) { color: var(--blue); margin-top: 1px; }
   .learning ul { padding: 0; display: flex; flex-wrap: wrap; gap: 3px 0; list-style: none; }
   .learning li:not(:last-child)::after { content: "·"; color: #6082cb; font-weight: 800; padding: 0 9px; }
-  .disclosure { border: 0; }
+  .disclosure { margin-top: 12px; border: 0; }
   summary { font-size: .94rem; }
   summary::after { margin-left: auto; }
   .cert-group { padding: 3px 0 16px; font-size: .92rem; }
   .cert-group h3 { font-size: 1.05rem; margin-bottom: 8px; }
   @container (max-width: 575px) {
-    dl { gap: 18px; }
+    dl { gap: 24px 20px; }
     .skill { padding-left: 37px; }
     dt span { width: 29px; height: 29px; }
     dt span :global(svg) { width: 17px; }

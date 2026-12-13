@@ -13,7 +13,7 @@ const picks = projects.flatMap(project => {
 <section class="showcase" aria-label="Featured projects" aria-roledescription="carousel">
   <div class="slides" aria-live="polite" aria-atomic="true">
     {picks.map(({ title, type, cover, text, links, context, result, article }, i) => (
-      <article class="spotlight" hidden={i !== 0} aria-label={`${i + 1} of ${picks.length}`}>
+      <article class="spotlight" inert={i !== 0} aria-label={`${i + 1} of ${picks.length}`}>
         <span class="eyebrow"><Mark name="star" />{type}</span>
         <a class:list={["artwork", cover]} href={article ?? links[0].href} {...(!article && { target: "_blank", rel: "noopener noreferrer" })} aria-label={`${links[0].label} for ${title}`}>
           {cover === "room-hunters" ? (
@@ -53,9 +53,9 @@ const picks = projects.flatMap(project => {
   let current = 0;
   for (const button of document.querySelectorAll<HTMLButtonElement>("[data-step]")) {
     button.addEventListener("click", () => {
-      slides[current].hidden = true;
+      slides[current].inert = true;
       current = (current + Number(button.dataset.step) + slides.length) % slides.length;
-      slides[current].hidden = false;
+      slides[current].inert = false;
       counter.textContent = `${current + 1} / ${slides.length}`;
     });
   }

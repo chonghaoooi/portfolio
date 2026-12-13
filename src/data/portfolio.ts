@@ -49,7 +49,7 @@ export const profile = {
   name: "Ooi Chong Hao",
   intro: "Full-stack developer focused on applied AI.",
   availability: "Seeking a 22-week internship in Vietnam from March 2027 in AI or full-stack development.",
-  photo: { src: "/profile.jpg", alt: "Ooi Chong Hao" },
+  photo: { src: "/profile-ralphthon.webp", alt: "Ooi Chong Hao at Ralphthon" },
   description:
     "Ooi Chong Hao’s engineering portfolio. Explore full-stack systems, applied AI and machine learning projects, with code, tests and competition results.",
 };

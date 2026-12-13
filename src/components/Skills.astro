@@ -1,0 +1,50 @@
+---
+import { skills, certifications } from "../data/portfolio";
+import Mark from "./Mark.astro";
+const count = certifications.reduce((total, group) => total + group.items.length, 0);
+---
+<h2 id="skills-heading">Technical skills</h2>
+<dl class="skill-list">
+  {skills.map(({ group, icon, items }) => (
+    <div>
+      <dt><span><Mark name={icon} /></span>{group}</dt>
+      <dd>{items.join(", ")}</dd>
+    </div>
+  ))}
+</dl>
+<details class="disclosure">
+  <summary><strong>Certifications</strong><span class="count">{count}</span></summary>
+  {certifications.map(({ group, items }) => (
+    <div class="cert-group">
+      <h3>{group}</h3>
+      <ul class="points">{items.map(item => <li>{item}</li>)}</ul>
+    </div>
+  ))}
+</details>
+<style>
+  .skill-list { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 32px; margin: 23px 0; }
+  .skill-list > div { position: relative; padding-left: 43px; }
+  dt { font-weight: 740; margin-bottom: 4px; }
+  dt span {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    position: absolute;
+    left: 0;
+    top: 1px;
+    background: #e8f0ff;
+    color: #2958c3;
+    border-radius: 9px;
+  }
+  .skill-list > :nth-child(2) span, .skill-list > :nth-child(5) span { color: #157151; background: #e1f6ef; }
+  .skill-list > :nth-child(3) span, .skill-list > :nth-child(6) span { color: #905310; background: #fff1d5; }
+  dd { margin: 0; font-size: .91rem; color: var(--body); line-height: 1.55; text-wrap: pretty; }
+  summary { display: flex; align-items: center; gap: 10px; }
+  summary::after { margin-left: auto; }
+  .cert-group { padding: 3px 0 16px; font-size: .92rem; }
+  .cert-group h3 { font-size: 1.05rem; margin-bottom: 8px; }
+  @media (max-width: 620px) {
+    .skill-list { grid-template-columns: 1fr; gap: 16px; margin: 18px 0; }
+  }
+</style>

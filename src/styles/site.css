@@ -108,17 +108,17 @@ main {
   padding: 0 var(--gutter);
 }
 .bar nav, .bar a, .place { display: flex; align-items: center; }
-.bar nav { gap: 28px; }
+.bar nav { gap: 21px; }
 .bar a {
   position: relative;
   min-height: 59px;
   padding: 0 2px;
-  gap: 8px;
-  font-size: 1rem;
+  gap: 6px;
+  font-size: .95rem;
   font-weight: 700;
   letter-spacing: -.02em;
 }
-.bar .mark { width: 20px; height: 20px; }
+.bar .mark { width: 18px; height: 18px; }
 .bar [aria-current] { color: var(--blue); }
 .bar [aria-current]::after {
   content: "";
@@ -131,7 +131,15 @@ main {
 .place { gap: 7px; font: 500 .75rem var(--mono); color: var(--body); }
 .place .mark { color: #d57904; }
 .place time { color: var(--ink); }
-.panel { padding: var(--gutter); }
+.panel {
+  margin-inline: var(--gutter);
+  padding-block: clamp(24px, 4vw, 32px);
+  scroll-margin-top: -16px;
+}
+.panel + .panel { border-top: 1px solid var(--rule); }
+.panel.about { display: flow-root; padding-block: var(--gutter); }
+#skills { padding-bottom: 8px; }
+#projects-heading { margin-bottom: 22px; }
 
 /* The controls stay put as you move between projects. */
 .showcase {
@@ -204,7 +212,7 @@ main {
 }
 .slide-number { font: 500 .75rem var(--mono); color: var(--muted); white-space: pre; }
 .pitch { display: flex; flex-direction: column; padding-top: 43px; align-items: start; }
-.pitch h2 { font-size: 2.28rem; letter-spacing: -.045em; }
+.pitch h3 { font-size: 2.28rem; letter-spacing: -.045em; }
 .pitch p { font-size: .97rem; line-height: 1.5; margin: 11px 0 17px; }
 .links { gap: 8px 18px; flex-wrap: wrap; }
 .links a { font-size: .875rem; color: var(--blue); font-weight: 700; gap: 5px; padding-block: 6px; }
@@ -241,7 +249,7 @@ main {
 .pitch .links a:first-child:active { transform: translateY(2px); box-shadow: 0 1px var(--ink); }
 .slide-controls button:hover, .filter:hover { background: #f1f6ff; border-color: #a0b5ed; }
 
-.toolbar, .filters, .filter, .toolbar h2, .timeline-head, .timeline-head h2 {
+.toolbar, .filters, .filter, .toolbar h3, .timeline-head, .timeline-head h2 {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -349,18 +357,20 @@ footer { display: flex; justify-content: space-between; padding: 28px 4px; color
 @media (max-width: 780px) {
   :root { --gutter: 20px; }
   .showcase { --gap: 18px; --art-width: 46%; }
-  .bar nav { gap: 17px; }
+  .bar nav { gap: 14px; }
   .place { font-size: .72rem; }
   .intro-copy p { font-size: .98rem; }
   .intro-copy .school { font-size: .88rem; }
-  .pitch h2 { font-size: 1.85rem; }
+  .pitch h3 { font-size: 1.85rem; }
   .pitch p { font-size: .935rem; }
   .pitch .links { gap: 12px; }
   .pitch .distinction { font-size: .75rem; }
 }
-@media (max-width: 690px) {
+@media (max-width: 740px) {
   .place { display: none; }
   .bar nav { width: 100%; justify-content: space-between; }
+}
+@media (max-width: 690px) {
   .intro { gap: 6px; padding-left: 0; }
   h1 { font-size: 6.3vw; }
   .contact { gap: 14px; }
@@ -383,6 +393,12 @@ footer { display: flex; justify-content: space-between; padding: 28px 4px; color
   .tag::before { width: 6px; height: 6px; margin-right: 5px; }
   .project-detail { padding: 0 8px 19px 45px; }
 }
+@media (max-width: 620px) {
+  .bar { padding-inline: 12px; }
+  .bar nav { gap: 5px; }
+  .bar a { flex-direction: column; justify-content: center; min-height: 59px; font-size: .8rem; gap: 3px; padding: 0 3px; }
+  .bar .mark { width: 17px; height: 17px; }
+}
 @media (max-width: 570px) {
   :root { --gutter: 16px; }
   .page { width: calc(100% - 28px); }
@@ -392,17 +408,15 @@ footer { display: flex; justify-content: space-between; padding: 28px 4px; color
   h1 { position: relative; width: 53%; font-size: min(9.2vw, 2.7rem); line-height: 1.04; padding-top: 2.4vw; min-height: 29.5vw; }
   .skyline { position: absolute; width: 46%; top: 10px; right: 0; }
   .contact { margin-top: 5px; gap: 19px; }
-  .bar { padding: 0 13px; }
-  .bar nav { gap: 5px; }
-  .bar a { min-height: 51px; font-size: .865rem; gap: 5px; padding: 0; }
-  .bar .mark { width: 17px; height: 17px; }
+  .panel h2 { font-size: 1.36rem; }
+  .panel.about { padding-block: 20px; }
   .showcase { padding-top: 44px; }
   .slide-controls { gap: 8px; }
   .slide-controls button { width: 35px; height: 35px; }
   .slide-number { font-size: .78rem; }
   .eyebrow { font-size: .73rem; }
   .pitch .links { gap: 18px; }
-  .toolbar h2 { font-size: 1.35rem; }
+  .toolbar h3 { font-size: 1.17rem; }
   .filters { gap: 7px; }
   input, select { font-size: 16px; }
   select { width: 151px; padding-left: 9px; padding-right: 20px; }
@@ -415,8 +429,8 @@ footer { display: flex; justify-content: space-between; padding: 28px 4px; color
 @media (max-width: 380px) {
   :root { --gutter: 12px; }
   .bar { padding-inline: 9px; }
-  .bar a { font-size: .8rem; gap: 4px; }
-  .bar .mark { width: 15px; height: 15px; }
+  .bar a { font-size: .735rem; padding-inline: 1px; }
+  .bar .mark { width: 16px; height: 16px; }
   .contact { gap: 12px; }
   .filters { flex-wrap: wrap; }
   .search { flex-basis: 100%; }

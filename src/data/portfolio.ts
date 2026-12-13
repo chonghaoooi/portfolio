@@ -62,7 +62,7 @@ export const contact: Link[] = [
   { label: "ooich12345@gmail.com", href: "mailto:ooich12345@gmail.com", enabled: true },
 ];
 
-export const about = "I’m a second-year IT student at Singapore Polytechnic. I build full-stack apps and AI tools with TypeScript, Python and PostgreSQL.";
+export const about = "I’m a second-year IT student at Singapore Polytechnic. I build apps with friends, from a scavenger hunt that uses your phone’s camera to a voice assistant for youth workers. I also mentor students learning SwiftUI.";
 
 export const education = {
   school: "Singapore Polytechnic",
@@ -600,25 +600,29 @@ export const hackathons: Hackathon[] = [
 export const results = hackathons.filter(event => event.result);
 
 export const skills = [
-  { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "SQL", "Swift"] },
-  { group: "Frontend & mobile", items: ["React", "React Native", "Expo", "SwiftUI"] },
+  { group: "Languages", icon: "code", items: ["TypeScript", "JavaScript", "Python", "SQL", "Swift"] },
+  { group: "Frontend & mobile", icon: "phone", items: ["React", "React Native", "Expo", "SwiftUI"] },
   {
     group: "Backend & data",
+    icon: "data",
     items: ["Node.js", "Express", "Bun", "REST APIs", "PostgreSQL", "MySQL", "Prisma", "Supabase", "Redis", "OAuth", "JWT", "Session auth"],
   },
   {
     group: "AI & ML",
+    icon: "model",
     items: ["LLM APIs", "RAG with vector embeddings", "scikit-learn", "pandas", "Matplotlib", "Tesseract OCR"],
   },
   {
     group: "Testing & DevOps",
+    icon: "check",
     items: ["Jest", "Supertest", "Playwright", "GitHub Actions", "Docker", "Vercel", "Railway", "Git/GitHub", "UiPath"],
   },
   {
     group: "Currently learning",
+    icon: "book",
     items: ["AI agent frameworks", "CI/CD pipelines", "Agile and Scrum"],
   },
-];
+] as const;
 
 export const experience = [
   {

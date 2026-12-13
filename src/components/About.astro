@@ -1,119 +1,62 @@
 ---
-import { about, education, skills, experience, profile, certifications, contact, results } from "../data/portfolio";
-import { edu2030, justBuildLah, ralphthon } from "../data/photos";
-import Mark from "./Mark.astro";
+import { about, education, experience, profile, contact } from "../data/portfolio";
+const email = contact.find(link => link.enabled && link.href.startsWith("mailto:"));
 ---
-<div class="about">
-  <section>
-    <img class="photo" src={profile.photo.src} alt={profile.photo.alt} width="200" height="200" />
-    <h2>About me</h2>
-    <p>{about}</p>
-    <p class="languages">English and Mandarin</p>
-    <p class="availability">{profile.availability} <a href={contact.find(link => link.enabled && link.href.startsWith("mailto:"))?.href}>Email me</a></p>
-  </section>
-  <a class="prints" href="/photos/">
-    <span class="frames" aria-hidden="true">
-      {[ralphthon.images[0], edu2030.images[0], justBuildLah.images[1]].map(image => (
-        <img {...image} loading="lazy" decoding="async" />
-      ))}
-    </span>
-    <span class="see-photos"><Mark name="camera" />Team photos →</span>
-  </a>
-  <section>
-    <h2>Technical skills</h2>
-    <dl class="skills">
-      {skills.map(({ group, items }) => (
-        <div><dt>{group}</dt><dd>{items.join(", ")}</dd></div>
-      ))}
-    </dl>
-  </section>
-  <section>
-    <h2>Education</h2>
+<img class="portrait" src={profile.photo.src} alt={profile.photo.alt} width="200" height="200" />
+<h2 id="bio-heading">About me</h2>
+<p class="bio">{about}</p>
+<details class="disclosure background">
+  <summary>Education &amp; experience</summary>
+  <div class="education">
     <h3>{education.school}</h3>
     <p>{education.award}</p>
     <p class="context">{education.dates} · GPA {education.gpa}</p>
     <ul class="stack">{education.modules.map(item => <li>{item}</li>)}</ul>
-  </section>
-  <section>
-    <h2>Experience</h2>
-    {experience.map(item => (
-      <details class="disclosure">
-        <summary>
-          <span><strong>{item.role}</strong><span class="org">{item.org}</span></span>
-          <span class="context">{item.date}</span>
-        </summary>
-        <ul class="points">{item.points.map(text => <li>{text}</li>)}</ul>
-      </details>
-    ))}
-  </section>
-  <section>
-    <h2>Awards</h2>
-    {results.map(event => (
-      <div class="award">
-        <strong>{event.title}{event.track && <small>{event.track} track</small>}</strong>
-        <span>{event.result}</span>
-      </div>
-    ))}
-  </section>
-  <section>
-    <h2>Certifications</h2>
-    {certifications.map(({ group, items }) => (
-      <details class="disclosure">
-        <summary><strong>{group}</strong><span class="count">{items.length}</span></summary>
-        <ul class="points">{items.map(item => <li>{item}</li>)}</ul>
-      </details>
-    ))}
-  </section>
-</div>
+    <p>Languages spoken: English and Mandarin</p>
+  </div>
+  {experience.map(item => (
+    <section>
+      <h3>{item.role}</h3>
+      <p>{item.org}</p>
+      <p class="context">{item.date}</p>
+      <ul class="points">{item.points.map(text => <li>{text}</li>)}</ul>
+    </section>
+  ))}
+</details>
+<p class="availability">{profile.availability} {email && <a href={email.href}>Email me</a>}</p>
 
 <style>
-  section { display: flow-root; }
-  section + section { margin-top: 32px; }
-  h2 { margin-bottom: 15px; }
-  h3 { font-size: 1.14rem; margin-bottom: 6px; }
-  .photo { float: right; width: 118px; height: auto; margin: 0 4px 12px 24px; border: 2px solid var(--ink); border-radius: 12px; box-shadow: 4px 4px #ffd679; }
-  .languages { color: var(--muted); margin-top: 7px; font-size: .9rem; }
-  .availability { clear: both; padding: 11px 16px; margin-top: 20px; background: #f1f6ff; border-left: 3px solid #709afa; font-size: .93rem; }
+  .portrait {
+    float: right;
+    width: 116px;
+    margin: 2px 4px 14px 26px;
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    box-shadow: 4px 4px #ffd679;
+  }
+  .bio { margin-top: 12px; }
+  .background { border: none; font-size: .92rem; }
+  .background summary {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    gap: 11px;
+    font-weight: 700;
+    padding: 11px 4px 11px 0;
+  }
+  .background summary::after { width: 7px; height: 7px; }
+  .background summary:hover { color: var(--blue); }
+  .education { clear: both; }
+  .education, section { border-top: 1px solid var(--rule); padding-block: 17px; }
+  h3 { margin-bottom: 4px; font-size: 1.1rem; }
+  .stack { margin: 10px 0; }
+  .context { margin-top: 3px; }
+  .points { margin-top: 10px; }
+  .availability { clear: both; padding: 10px 14px; margin-top: 6px; background: #f1f6ff; border-left: 3px solid #709afa; font-size: .93rem; }
   .availability a { white-space: nowrap; }
-  .prints { display: block; margin-block: 30px; }
-  .frames { display: flex; justify-content: center; padding: 6px 0; }
-  .frames img {
-    width: 34%;
-    aspect-ratio: 1.65;
-    object-fit: cover;
-    border: clamp(3px, .7vw, 6px) solid white;
-    border-radius: 5px;
-    box-shadow: 0 0 0 1px #dce0ee, 0 3px 7px #20244021;
-    transform: rotate(-3deg);
-  }
-  .frames img + img { margin-left: -2.5%; transform: rotate(2deg); }
-  .frames img:last-child { transform: rotate(-2deg); }
-  .see-photos { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 13px; color: var(--blue); font-size: .92rem; font-weight: 700; }
-  .prints:hover .see-photos { text-decoration: underline; text-underline-offset: 4px; }
-  @media (prefers-reduced-motion: no-preference) {
-    .frames img { transition: translate 180ms ease-out; }
-    .frames img:hover { translate: 0 -5px; }
-  }
-  .skills { margin: 0; display: grid; gap: 18px 32px; grid-template-columns: 1fr 1fr; }
-  dt { font-weight: 700; margin-bottom: 4px; }
-  dd { margin: 0; font-size: .92rem; color: var(--body); text-wrap: pretty; }
-  .context { margin-top: 5px; }
-  .stack { margin-top: 12px; }
-  summary, .award { display: flex; align-items: center; gap: 10px; }
-  summary::after { margin-left: auto; }
-  .org { display: block; color: var(--muted); font-size: .9rem; }
-  summary .context { margin: 0 4px 0 auto; }
-  summary:has(.context)::after { margin-left: 0; }
-  .points { padding-bottom: 18px; font-size: .93rem; }
-  .award { justify-content: space-between; gap: 4px 14px; flex-wrap: wrap; padding-block: 12px; border-top: 1px solid var(--rule); }
-  .award span { font-weight: 700; color: #825011; font-size: .92rem; }
-  .award small { display: block; color: var(--muted); font-size: .88rem; font-weight: 500; }
   @media (max-width: 620px) {
-    .photo { width: 86px; margin-left: 14px; }
-    .skills { grid-template-columns: 1fr; gap: 14px; }
-    summary:has(.context) { display: grid; grid-template-columns: 1fr auto; gap: 4px; }
-    summary .context { margin: 0; }
-    summary:has(.context)::after { grid-column: 2; grid-row: 1 / 3; }
-    .award { display: grid; }
+    .portrait { width: 84px; margin-left: 15px; }
+    .bio { font-size: .96rem; }
+    .availability { font-size: .88rem; }
   }
 </style>

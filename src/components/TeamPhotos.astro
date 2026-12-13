@@ -1,0 +1,56 @@
+---
+import { edu2030, justBuildLah, ralphthon } from "../data/photos";
+import { hackathons } from "../data/portfolio";
+
+const prints = [
+  { album: ralphthon, image: ralphthon.images[0], caption: "Ralphthon" },
+  { album: edu2030, image: edu2030.images[0], caption: "Building kaki" },
+  { album: justBuildLah, image: justBuildLah.images[1], caption: "JustBuildLah" },
+];
+const count = hackathons.reduce((total, event) => total + (event.album?.images.length ?? 0), 0);
+---
+<div class="album-heading">
+  <h2 id="photos-heading">Team photos</h2>
+  <a href="/photos/">All {count} photos <span aria-hidden="true">→</span></a>
+</div>
+<div class="prints">
+  {prints.map(({ album, image, caption }) => (
+    <a href={`/photos/#${album.id}`}>
+      <img {...image} decoding="async" />
+      <span>{caption}</span>
+    </a>
+  ))}
+</div>
+<style>
+  .album-heading { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .album-heading a { color: var(--blue); font-size: .91rem; font-weight: 700; padding-block: 5px; }
+  .album-heading a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .prints { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0 5px 4px; margin-top: 19px; }
+  .prints a {
+    display: block;
+    background: white;
+    border: 1px solid #d8ddeb;
+    padding: 6px 6px 0;
+    border-radius: 5px;
+    box-shadow: 0 3px 7px #20244021;
+    text-align: center;
+    font: 500 .76rem/1.45 var(--mono);
+    transform: rotate(-2.8deg);
+  }
+  .prints a:nth-child(2) { transform: rotate(1.8deg); z-index: 1; }
+  .prints a:last-child { transform: rotate(-1.8deg); }
+  .prints img { width: 100%; aspect-ratio: 1.58; object-fit: cover; border-radius: 2px; }
+  .prints span { display: block; padding: 7px 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .prints a { transition: transform 170ms ease-out; }
+    .prints a:is(:hover, :focus-visible) { transform: translateY(-5px) rotate(0); z-index: 2; }
+  }
+  @media (max-width: 570px) {
+    .album-heading a { font-size: .84rem; }
+    .prints { grid-template-columns: 1fr 1fr; margin-top: 14px; row-gap: 6px; }
+    .prints a { padding: 4px 4px 0; font-size: .69rem; }
+    .prints a:first-child { grid-column: 1 / -1; transform: rotate(-1deg); }
+    .prints a:first-child img { aspect-ratio: 2.25; object-position: 50% 64%; }
+    .prints span { padding: 5px 0; }
+  }
+</style>

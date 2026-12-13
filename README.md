@@ -1,6 +1,6 @@
 # Ooi Chong Hao’s portfolio
 
-[ooichonghao.com](https://ooichonghao.com) is a light-only static site built with Astro, TypeScript and CSS. The three sections, project details and external links are in the exported HTML. The small browser scripts handle navigation, search, filtering, the featured projects and the Singapore clock.
+[ooichonghao.com](https://ooichonghao.com) is a light-only static site built with Astro, TypeScript and CSS. The homepage introduces Chong Hao, then shows team photos, technical skills, projects and hackathons in one scroll. Links to each section work without JavaScript. The small browser scripts highlight the current section and handle search, filtering, the featured projects and the Singapore clock.
 
 ## Local development
 

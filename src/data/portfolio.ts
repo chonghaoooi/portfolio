@@ -62,7 +62,7 @@ export const contact: Link[] = [
   { label: "ooich12345@gmail.com", href: "mailto:ooich12345@gmail.com", enabled: true },
 ];
 
-export const about = "I’m a second-year IT student at Singapore Polytechnic, specialising in AI and Analytics. I build apps with friends and teach SwiftUI through our Apple Developer Society.";
+export const about = "Hi, I’m Chong Hao. I’m a second-year IT student at Singapore Polytechnic, specialising in AI and Analytics. I build apps with friends and teach SwiftUI through our Apple Developer Society.";
 
 export const education = {
   school: "Singapore Polytechnic",
@@ -85,6 +85,8 @@ export const roomContext = `${roomEvent} · ${roomTrack}`;
 export const roomPlacement = "1st out of 110 submissions";
 export const roomRepository = "https://github.com/chonghaoooi/ROOM_HUNTERS";
 export const roomDemo = "https://www.youtube.com/shorts/PHAXNBpxS7M";
+export const roomSample = "https://roomhunters-production.up.railway.app/";
+const roomPost = { label: "Read post", href: "/projects/room-hunters/", enabled: true };
 
 export const projects: Project[] = [
   {
@@ -95,23 +97,21 @@ export const projects: Project[] = [
     context: roomContext,
     result: roomPlacement,
     date: "Dec 2026",
-    summary: "Camera overlays and tests for duplicate scores",
+    summary: "A scavenger hunt built around everyday objects",
     highlight: {
       cover: "room-hunters",
-      article: "/projects/room-hunters/",
-      text: "A multiplayer scavenger hunt where Gemini checks what players find on camera.",
+      article: roomPost.href,
+      text: "Scan a room, invite friends and race to solve clues using objects around you.",
     },
     points: [
-      "I mapped object coordinates from the camera frame onto the cropped phone display. When objects overlap, a tap selects the smaller, more specific item first.",
-      "The server counts each find once. My multiplayer test resubmits the same find and checks that the score stays the same.",
-      "Players join by QR code. The sample room in 360° Room Hunt lets them try five rounds without sharing a photo.",
+      "Gemini turns a scan of the room into clues. Friends join by QR code and race to find their own answers.",
+      "The sample room lets you play five rounds without uploading a photo.",
     ],
     stack: ["TypeScript", "Gemini", "Express", "React", "Vitest"],
     links: [
-      { label: "Case study", href: "/projects/room-hunters/", enabled: true },
+      roomPost,
       { label: "Official result", href: roomGallery, enabled: true },
-      { label: "Try sample room", href: "https://roomhunters-production.up.railway.app/", enabled: true },
-      { label: "Tests", href: "https://github.com/chonghaoooi/ROOM_HUNTERS/blob/main/tests/multiplayer.test.ts", enabled: true },
+      { label: "Try sample room", href: roomSample, enabled: true },
       { label: "Video demo", href: roomDemo, enabled: true },
       { label: "Code", href: roomRepository, enabled: true },
     ],
@@ -512,9 +512,9 @@ export const hackathons: Hackathon[] = [
     track: roomTrack,
     date: "5 Dec 2026",
     result: roomPlacement,
-    summary: "Shaun Phing and I built a multiplayer scavenger hunt. I aligned the camera overlays and tested scoring retries.",
+    summary: "Shaun Phing and I built a scavenger hunt you can play with friends without hiding anything first.",
     links: [
-      { label: "Case study", href: "/projects/room-hunters/", enabled: true },
+      roomPost,
       { label: "Official result", href: roomGallery, enabled: true },
     ],
   },
@@ -605,8 +605,8 @@ export const skills = [
     icon: "code",
     items: ["TypeScript", "JavaScript", "Python", "SQL", "Swift"],
     project: "Room Hunters",
-    example: "I mapped camera coordinates to the cropped phone screen so taps select the right object.",
-    link: "Case study",
+    example: "We shared TypeScript types for clues and game sessions between the React app and the Express server.",
+    link: "Code",
   },
   {
     group: "Frontend & mobile",

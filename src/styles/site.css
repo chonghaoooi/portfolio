@@ -68,7 +68,7 @@ h1 { font-size: clamp(2.6rem, 6.8vw, 3.58rem); letter-spacing: -.056em; font-wei
 h1 span { color: var(--blue); }
 .links, .links a { display: flex; align-items: center; }
 
-/* Gallery and case study */
+/* Gallery and blog post */
 .page { width: min(210mm, 100% - 44px); margin-inline: auto; }
 .page main {
   min-height: calc(75svh - 1rem);
